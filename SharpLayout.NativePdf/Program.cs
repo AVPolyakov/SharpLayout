@@ -45,7 +45,7 @@ namespace MeasureComparisonTest
 
             // 1. Замер через наш новый класс TrueTypeMetrics
             var metrics = new TrueTypeMetrics(ttfBytes, false);
-            LayoutSize nativeSize = metrics.MeasureString(sample, fontSize);
+            var nativeSize = metrics.MeasureStringWidth(sample, fontSize);
 
             // 2. Замер через ваш текущий форк PDFsharp
             GlobalFontSettings.FontResolver = new SingleFontResolver(ttfBytes);
@@ -60,10 +60,10 @@ namespace MeasureComparisonTest
                 Console.WriteLine($"Строка: \"{sample}\" (кегль {fontSize} pt)");
                 Console.WriteLine($"GID 'A': {metrics.GetGlyphId('A')}, GID 'П': {metrics.GetGlyphId('П')}");
                 Console.WriteLine(new string('-', 55));
-                Console.WriteLine($"PDFsharp:        Width = {pdfSharpSize.Width:F6} pt | Height = {pdfSharpSize.Height:F6} pt");
-                Console.WriteLine($"TrueTypeMetrics: Width = {nativeSize.Width:F6} pt | Height = {nativeSize.Height:F6} pt");
+                Console.WriteLine($"PDFsharp:        Width = {pdfSharpSize.Width:F6} pt");
+                Console.WriteLine($"TrueTypeMetrics: Width = {nativeSize:F6} pt");
                 Console.WriteLine(new string('-', 55));
-                Console.WriteLine($"Разница:         dWidth = {Math.Abs(pdfSharpSize.Width - nativeSize.Width):F6} | dHeight = {Math.Abs(pdfSharpSize.Height - nativeSize.Height):F6}");
+                Console.WriteLine($"Разница:         dWidth = {Math.Abs(pdfSharpSize.Width - nativeSize):F6}");
             }
         }
     }

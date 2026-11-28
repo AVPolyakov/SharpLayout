@@ -6,18 +6,6 @@ using System.Text;
 
 namespace SharpLayout.NativePdf
 {
-    public readonly struct LayoutSize
-    {
-        public double Width { get; }
-        public double Height { get; }
-
-        public LayoutSize(double width, double height)
-        {
-            Width = width;
-            Height = height;
-        }
-    }
-
     public class TrueTypeMetrics
     {
         public ParsedTrueTypeFont ParsedTrueTypeFont { get; }
@@ -64,12 +52,8 @@ namespace SharpLayout.NativePdf
             ParseFont(ttfBytes);
         }
 
-        public LayoutSize MeasureString(string text, double fontSize)
+        public double MeasureStringWidth(string text, double fontSize)
         {
-            double lineHeight = WinAscent > 0
-                ? (double)(WinAscent + WinDescent) / UnitsPerEm * fontSize
-                : (double)(Ascender - Descender + LineGap) / UnitsPerEm * fontSize;
-
             long totalAdvanceUnits = 0;
             ushort[] fastGlyphs = _fastGlyphIds;
             ushort[] widths = _advanceWidths;
@@ -97,7 +81,7 @@ namespace SharpLayout.NativePdf
                 width += text.Length * fontSize * BoldEmphasis;
             }
 
-            return new LayoutSize(width, lineHeight);
+            return width;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

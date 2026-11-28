@@ -199,9 +199,9 @@ namespace SharpLayout.ImageRendering
             graphics.DrawLines(GetPen(pen), points.Select(_ => new PointF((float)_.X, (float)_.Y)).ToArray());
         }
 
-        public XSize MeasureString(string text, Font font, XStringFormat stringFormat)
+        public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
         {
-            return pdfGraphics.MeasureString(text, font, stringFormat);
+            return pdfGraphics.MeasureStringWidth(text, font, stringFormat);
         }
 
         private static readonly Graphics pdfGraphics = GetPdfGraphics();

@@ -117,8 +117,8 @@ namespace SharpLayout
                         var spaces = GetSpaces(lineParts, softLineParts, mode);
                         return spaces.Any()
                             ? (innerWidth - lineParts.ContentWidth(softLineParts, graphics, mode, table) - TextIndent()) /
-                              spaces.Sum(tuple => graphics.MeasureString(new string(tuple.Item2.Char, 1),
-                                  tuple.Item1.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat).Width)
+                              spaces.Sum(tuple => graphics.MeasureStringWidth(new string(tuple.Item2.Char, 1),
+                                  tuple.Item1.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat))
                             : new double?();
                     });
                     foreach (var part in lineParts)
@@ -146,7 +146,7 @@ namespace SharpLayout
                                 switch (drawTextPart)
                                 {
                                     case DrawTextPart.Space space:
-                                        var measureWidth = graphics.MeasureString(new string(space.Char, 1), font, MeasureTrailingSpacesStringFormat).Width;
+                                        var measureWidth = graphics.MeasureStringWidth(new string(space.Char, 1), font, MeasureTrailingSpacesStringFormat);
                                         if (multiplier.Value.HasValue)
                                             if (paragraph.IsParagraphPart || lineIndex < lineCount.Value - 1)
                                                 if (alignment == HorizontalAlign.Justify)
@@ -160,7 +160,7 @@ namespace SharpLayout
                                         break;
                                     case DrawTextPart.Word word:
                                         drawer.DrawString(word.Text, font, span.CalculateBrush(document, table), x, y + baseLine + span.InlineVerticalAlignOffset(table, drawCache));
-                                        stringWidth = graphics.MeasureString(word.Text, font, MeasureTrailingSpacesStringFormat).Width;
+                                        stringWidth = graphics.MeasureStringWidth(word.Text, font, MeasureTrailingSpacesStringFormat);
                                         break;
                                     default:
                                         throw new ArgumentOutOfRangeException();
@@ -170,10 +170,10 @@ namespace SharpLayout
                             }
                         else
                         {
-                            var measureString = graphics.MeasureString(text, font, MeasureTrailingSpacesStringFormat);
+                            var measureStringWidth = graphics.MeasureStringWidth(text, font, MeasureTrailingSpacesStringFormat);
                             drawer.DrawString(text, font, span.CalculateBrush(document, table), x, y + baseLine + span.InlineVerticalAlignOffset(table, drawCache));
-                            x += measureString.Width;
-                            rectangleWidth += measureString.Width;
+                            x += measureStringWidth;
+                            rectangleWidth += measureStringWidth;
                         }
                         if (span.BackgroundColor().HasValue)
                             drawer.DrawRectangle(new XSolidBrush(span.BackgroundColor().Value), rectangleX, y,
@@ -305,8 +305,8 @@ namespace SharpLayout
 
         private static double ContentWidth(this List<LinePart> lineParts, List<ISoftLinePart> softLineParts, IGraphics graphics, TextMode mode, Table table)
         { 
-            return lineParts.Sum(part => graphics.MeasureString(part.Text(softLineParts, mode),
-                part.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat).Width);
+            return lineParts.Sum(part => graphics.MeasureStringWidth(part.Text(softLineParts, mode),
+                part.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat));
         }
 
         public static double GetLineCount(IGraphics graphics, Paragraph paragraph, double width, TextMode mode, Document document, Table table, DrawCache drawCache)

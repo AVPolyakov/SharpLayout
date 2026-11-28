@@ -50,7 +50,7 @@ public class NativePdfGraphics : IGraphics
         if ((font.Underline || font.Strikeout) && !string.IsNullOrEmpty(s))
         {
             var metrics = minimalPdfFont.Metrics;
-            double width = metrics.MeasureString(s, font.Size).Width;
+            double width = metrics.MeasureStringWidth(s, font.Size);
             double scale = font.Size / metrics.UnitsPerEm;
 
             if (font.Underline)
@@ -114,9 +114,8 @@ public class NativePdfGraphics : IGraphics
     private static Color ToColor(XColor xColor)
         => new Color(xColor.R, xColor.G, xColor.B, (byte)Math.Round(xColor.A * 255));
     
-    public XSize MeasureString(string text, Font font, XStringFormat stringFormat)
+    public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
     {
-        var size = FontStorage.GetMetrics(font).MeasureString(text, font.Size);
-        return new XSize(size.Width, size.Height);
+        return FontStorage.GetMetrics(font).MeasureStringWidth(text, font.Size);
     }
 }
