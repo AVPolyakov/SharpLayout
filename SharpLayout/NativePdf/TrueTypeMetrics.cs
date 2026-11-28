@@ -40,6 +40,9 @@ namespace SharpLayout.NativePdf
         public short UnderlineThickness { get; private set; }
         public short StrikeoutPosition { get; private set; }
         public short StrikeoutSize { get; private set; }
+        public int CellAscent { get; private set; }
+        public int CellDescent { get; private set; }
+        public int LineSpacing { get; private set; }        
 
         private readonly ushort[] _fastGlyphIds = new ushort[FastLookupSize];
         private readonly Dictionary<int, ushort> _fallbackGlyphIds = new Dictionary<int, ushort>();
@@ -123,6 +126,8 @@ namespace SharpLayout.NativePdf
             return glyphId < widths.Length ? widths[glyphId] : widths[widths.Length - 1];
         }
 
+        public double GetHeight(double fontSize) => LineSpacing * fontSize / UnitsPerEm;
+
         private void SetGlyphMapping(int codePoint, ushort glyphId)
         {
             if (glyphId == 0) return;
@@ -172,6 +177,11 @@ namespace SharpLayout.NativePdf
                 ushort numberOfHMetrics = ReadUInt16(ms);
 
                 // 3. Таблица OS/2 (флаги стиля и метрики высоты)
+                short typoAscender = 0;
+                short typoDescender = 0;
+                short typoLineGap = 0;
+                ushort fsSelection = 0;
+
                 if (tables.TryGetValue("OS/2", out var os2Table))
                 {
                     ms.Position = os2Table.Offset;
@@ -185,11 +195,14 @@ namespace SharpLayout.NativePdf
                     }
 
                     ms.Position = os2Table.Offset + 62;
-                    ushort fsSelection = ReadUInt16(ms);
+                    fsSelection = ReadUInt16(ms);
                     IsItalic = (fsSelection & 0x0001) != 0;
                     IsBold = (fsSelection & 0x0020) != 0;
 
-                    ms.Position = os2Table.Offset + 74;
+                    ms.Position = os2Table.Offset + 68;
+                    typoAscender = ReadInt16(ms);
+                    typoDescender = ReadInt16(ms);
+                    typoLineGap = ReadInt16(ms);                   
                     WinAscent = ReadUInt16(ms);
                     WinDescent = ReadUInt16(ms);
 
@@ -240,6 +253,39 @@ namespace SharpLayout.NativePdf
 
                 // 7. Таблица cmap
                 ParseCmapFormat4(ms, tables["cmap"].Offset);
+                
+                // 8. Расчёт CellAscent, CellDescent и CellSpace (как в OpenTypeDescriptor.Initialize в PDFsharp)
+                bool os2SeemsToBeEmpty = typoAscender == 0 && typoDescender == 0 && typoLineGap == 0;
+                bool dontUseWinLineMetrics = (fsSelection & 128) != 0;
+
+                if (!os2SeemsToBeEmpty && dontUseWinLineMetrics)
+                {
+                    CellAscent = typoAscender + typoLineGap;
+                    CellDescent = -typoDescender;
+                    LineSpacing = typoAscender + typoLineGap - typoDescender;
+                }
+                else
+                {
+                    int ascender = Ascender;
+                    int descender = Math.Abs((int)Descender);
+                    int lineGap = Math.Max((short)0, LineGap);
+
+                    if (!os2SeemsToBeEmpty)
+                    {
+                        int winAscent = WinAscent;
+                        int winDescent = Math.Abs((int)WinDescent);
+
+                        CellAscent = winAscent;
+                        CellDescent = winDescent;
+                        LineSpacing = Math.Max(lineGap + ascender + descender, winAscent + winDescent);
+                    }
+                    else
+                    {
+                        CellAscent = ascender;
+                        CellDescent = descender;
+                        LineSpacing = ascender + descender + lineGap;
+                    }
+                }                
             }
         }
 
