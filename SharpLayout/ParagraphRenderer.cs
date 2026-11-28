@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PdfSharp.Drawing;
+using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
@@ -375,11 +376,11 @@ namespace SharpLayout
             var key = new FontKey(font.Name, font.Size, font.Style, font.PdfOptions.FontEncoding);
             if (drawCache.BaseLines.TryGetValue(key, out var value)) 
                 return value;
-            var lineSpace = font.GetHeight();
+            var metrics = FontStorage.GetMetrics(font);
+            var lineSpace = metrics.GetHeight(font.Size);
             var baseLine = (lineSpace +
-                            lineSpace * (font.FontFamily.GetCellAscent(font.Style) -
-                                         font.FontFamily.GetCellDescent(font.Style))
-                            / font.FontFamily.GetLineSpacing(font.Style)) /
+                            lineSpace * (metrics.CellAscent - metrics.CellDescent)
+                            / metrics.LineSpacing) /
                            2;
             drawCache.BaseLines.Add(key, baseLine);
             return baseLine;
