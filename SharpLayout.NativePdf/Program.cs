@@ -22,7 +22,7 @@ namespace MeasureComparisonTest
         private static void M2()
         {
             var doc = new MinimalPdfDocument();
-            var font = doc.GetOrRegisterFont(new Font(TimesNewRoman, 8, XFontStyle.Regular, PdfOptions));
+            var font = doc.GetOrRegisterFont(new Font(TimesNewRoman, 8, XFontStyle.Regular));
             var page = doc.AddPage();
 
             page.DrawString("Привет, мир! Платёжное поручение № 104 от 18.11.2026", font, 12, Colors.Black, 50, 50);
@@ -34,8 +34,6 @@ namespace MeasureComparisonTest
 
             Console.WriteLine("Файл only_text.pdf успешно создан.");
         }
-        
-        public static XPdfFontOptions PdfOptions => new(PdfFontEncoding.Unicode);
         
         private static void M1()
         {

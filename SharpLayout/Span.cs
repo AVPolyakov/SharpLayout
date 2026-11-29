@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using PdfSharp.Drawing;
-using PdfSharp.Pdf;
 using SharpLayout.NativePdf;
 using static SharpLayout.InlineVerticalAlign;
 
@@ -86,7 +85,7 @@ namespace SharpLayout
                 var ascent = xFont.Metrics.CellAscent;
                 var lineSpacing = xFont.Metrics.LineSpacing;
                 var inlineVerticalAlignScaling = 0.8 * ascent / lineSpacing;
-                return new Font(xFont.FamilyInfo, inlineVerticalAlignScaling * xFont.Size, xFont.Style, xFont.PdfOptions);
+                return new Font(xFont.FamilyInfo, inlineVerticalAlignScaling * xFont.Size, xFont.Style);
             }
             else
                 return xFont;
@@ -94,7 +93,7 @@ namespace SharpLayout
 
         internal Font FontWithoutInlineVerticalAlign(Option<Table> table) => FontOrNone(table).Match(
 	        _ => _,
-	        () => new Font(DefaultFontFamilies.Roboto, 10, XFontStyle.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode)));
+	        () => new Font(DefaultFontFamilies.Roboto, 10, XFontStyle.Regular));
 
 
         private InlineVerticalAlign inlineVerticalAlign;

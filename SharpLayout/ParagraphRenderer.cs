@@ -135,7 +135,7 @@ namespace SharpLayout
                                 XFontStyle.Bold,
                                 XFontStyle.Italic,
                                 XFontStyle.Strikeout,
-                            }.Where(_ => span.Font(table).Style.HasFlag(_)).Aggregate((style1, style2) => style1 | style2), span.Font(table).PdfOptions);
+                            }.Where(_ => span.Font(table).Style.HasFlag(_)).Aggregate((style1, style2) => style1 | style2));
                         }
                         else
                             font = span.Font(table);

@@ -6,7 +6,7 @@ namespace SharpLayout
 {
     public class Font
     {
-        public Font(FontFamilyInfo familyInfo, double size, XFontStyle style, XPdfFontOptions pdfOptions)
+        public Font(FontFamilyInfo familyInfo, double size, XFontStyle style)
         {
             FamilyInfo = familyInfo;
             Size = size;
@@ -28,8 +28,6 @@ namespace SharpLayout
         
         public XFontStyle Style { get; }
         
-        public XPdfFontOptions PdfOptions => throw new NotImplementedException();
-
         public bool Bold => Style.HasFlag(XFontStyle.Bold);
         
         public bool Italic => Style.HasFlag(XFontStyle.Italic);

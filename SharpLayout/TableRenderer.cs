@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using PdfSharp.Drawing;
-using PdfSharp.Pdf;
 using static System.Linq.Enumerable;
 using static System.Math;
 
@@ -1314,7 +1313,7 @@ namespace SharpLayout
             }
             if (document.R1C1AreVisible)
             {
-                var font = new Font(DefaultFontFamilies.Roboto, 10, XFontStyle.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode));
+                var font = new Font(DefaultFontFamilies.Roboto, 10, XFontStyle.Regular);
                 var redBrush = new XSolidBrush(XColor.FromArgb(200, 255, 0, 0));
                 var purpleBrush = new XSolidBrush(XColor.FromArgb(200, 87, 0, 127));
                 if (column.Index == 0)
@@ -1348,7 +1347,7 @@ namespace SharpLayout
             var callerInfos = cell.CallerInfos ?? new List<CallerInfo>();
             if (callerInfos.Count <= 0) return;
             var text = string.Join(" ", callerInfos.Select(_ => _.Line));
-            var font = new Font(DefaultFontFamilies.Roboto, 7, XFontStyle.Regular, new XPdfFontOptions(PdfFontEncoding.Unicode));
+            var font = new Font(DefaultFontFamilies.Roboto, 7, XFontStyle.Regular);
             var height = info.MaxHeights[row] - bottomBorder.Select(_ => _.Width).ValueOr(0);
             var width = column.Width - info.RightBorderFunc(new CellInfo(row, column.Index)).Select(_ => _.Width).ValueOr(0);
             drawer.DrawString(text,
