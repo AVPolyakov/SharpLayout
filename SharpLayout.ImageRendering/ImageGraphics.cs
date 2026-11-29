@@ -13,9 +13,9 @@ namespace SharpLayout.ImageRendering
 {
     public class ImageGraphics : IGraphics
     {
-        private readonly System.Drawing.Graphics graphics;
+        private readonly Graphics graphics;
 
-        public ImageGraphics(System.Drawing.Graphics graphics)
+        public ImageGraphics(Graphics graphics)
         {
             this.graphics = graphics;
         }
@@ -72,7 +72,7 @@ namespace SharpLayout.ImageRendering
 
         private static System.Drawing.Font GetGdiFont(Font font)
         {
-            var key = new FontKey(font.FamilyInfo.Name, font.Size, font.Style);;
+            var key = new FontKey(font.FamilyInfo.Name, font.Size, font.Style);
             if (gdiFontCache.TryGetValue(key, out var value))
                 return value;
 
@@ -191,18 +191,6 @@ namespace SharpLayout.ImageRendering
             return font.Metrics.MeasureStringWidth(text, font.Size);
         }
         
-        private void DrawMissingImage(double x, double y, double width, double height)
-        {
-            var fX = (float) x;
-            var fY = (float) y;
-            var fWidth = (float) width;
-            var fHeight = (float) height;
-            var pen = Pens.Red;
-            graphics.DrawRectangle(pen, fX, fY, fWidth, fHeight);
-            graphics.DrawLine(pen, fX, fY, fX + fWidth, fY + fHeight);
-            graphics.DrawLine(pen, fX + fWidth, fY, fX, fY + fHeight);
-        }
-
         private static readonly ConcurrentDictionary<ColorKey, SolidBrush> brushCache =
             new ConcurrentDictionary<ColorKey, SolidBrush>();
 
