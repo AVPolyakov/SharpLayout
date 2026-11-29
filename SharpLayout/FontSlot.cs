@@ -24,11 +24,12 @@ namespace SharpLayout
 
         public TrueTypeMetrics GetMetrics(string familyName, bool isBold, bool isItalic)
         {
-            if (_metricsDictionary.TryGetValue(new FontResolutionKey(familyName, isBold, isItalic), out var metrics))
+            var key = new FontResolutionKey(familyName, isBold, isItalic);
+            if (_metricsDictionary.TryGetValue(key, out var metrics))
                 return metrics;
 
             if (_metricsDictionary.TryGetValue(new FontResolutionKey(familyName, isBold: false, isItalic: false), out var regularMetrics))
-                return new TrueTypeMetrics(regularMetrics.Bytes, simulateBold: isBold, simulateItalic: isItalic);
+                return _metricsDictionary.GetOrAdd(key, _ => new TrueTypeMetrics(regularMetrics.Bytes, simulateBold: isBold, simulateItalic: isItalic));
 
             var defaultFamilyInfo = DefaultFontFamilies.Roboto;
             return defaultFamilyInfo.Slot.GetMetrics(defaultFamilyInfo.Name, isBold, isItalic);
@@ -39,7 +40,7 @@ namespace SharpLayout
             return GetMetrics(familyName, isBold, isItalic).Bytes;
         }
 
-        private static readonly ConcurrentDictionary<FontResolutionKey, TrueTypeMetrics> _metricsDictionary = new();
+        private readonly ConcurrentDictionary<FontResolutionKey, TrueTypeMetrics> _metricsDictionary = new();
         
         public void Install(IHandler<Stream> streamHandler)
         {
