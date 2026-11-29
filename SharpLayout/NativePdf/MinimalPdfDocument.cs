@@ -20,7 +20,7 @@ namespace SharpLayout.NativePdf
 
         public MinimalPdfFont GetOrRegisterFont(Font font)
         {
-            var key = new FontResolutionKey(font.FontFamily.Name, font.Bold, font.Italic);
+            var key = new FontResolutionKey(font.FamilyInfo.Name, font.Bold, font.Italic);
             
             if (_fonts.TryGetValue(key, out var value))
                 return value;

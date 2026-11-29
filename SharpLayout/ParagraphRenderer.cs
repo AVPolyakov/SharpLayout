@@ -184,8 +184,8 @@ namespace SharpLayout
                         if (alignment == HorizontalAlign.Justify && span.Font(table).Underline)
                             if (span.CalculateBrush(document, table) is XSolidBrush solidBrush)
                             {
-                                var d = font.GetHeight() * (font.FontFamily.GetCellDescent(font.Style))
-                                        / font.FontFamily.GetLineSpacing(font.Style);
+                                var d = font.GetHeight() * (font.Metrics.CellDescent)
+                                        / font.Metrics.LineSpacing;
                                 double yMultiplier;
                                 double widthMultiplier;
                                 if (font.Bold)
@@ -376,7 +376,7 @@ namespace SharpLayout
             var key = new FontKey(font.Name, font.Size, font.Style, font.PdfOptions.FontEncoding);
             if (drawCache.BaseLines.TryGetValue(key, out var value)) 
                 return value;
-            var metrics = FontStorage.GetMetrics(font);
+            var metrics = font.Metrics;
             var lineSpace = metrics.GetHeight(font.Size);
             var baseLine = (lineSpace +
                             lineSpace * (metrics.CellAscent - metrics.CellDescent)

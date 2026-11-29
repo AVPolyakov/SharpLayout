@@ -83,8 +83,8 @@ namespace SharpLayout
             var xFont = FontWithoutInlineVerticalAlign(table);
             if (InlineVerticalAlign() == Sub || InlineVerticalAlign() == Super)
             {
-                var ascent = xFont.FontFamily.GetCellAscent(xFont.Style);
-                var lineSpacing = xFont.FontFamily.GetLineSpacing(xFont.Style);
+                var ascent = xFont.Metrics.CellAscent;
+                var lineSpacing = xFont.Metrics.LineSpacing;
                 var inlineVerticalAlignScaling = 0.8 * ascent / lineSpacing;
                 return new Font(xFont.FamilyInfo, inlineVerticalAlignScaling * xFont.Size, xFont.Style, xFont.PdfOptions);
             }

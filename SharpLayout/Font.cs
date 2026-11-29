@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using PdfSharp.Drawing;
+using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
@@ -24,13 +25,14 @@ namespace SharpLayout
             FamilyInfo = familyInfo;
             XFont = GetXFont(familyInfo, emSize, style, pdfOptions, out  var key);
             Key = key;
+            Metrics = FontStorage.GetMetrics(this);
         }
+
+        internal TrueTypeMetrics Metrics;
 
         public FontFamilyInfo FamilyInfo { get; }
         
         public XFont XFont { get; }
-
-        public XFontFamily FontFamily => XFont.FontFamily;
 
         public double GetHeight() => XFont.GetHeight();
 
