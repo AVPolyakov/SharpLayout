@@ -8,9 +8,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
-using SharpLayout.NativePdf;
 
 namespace SharpLayout.ImageRendering
 {
@@ -26,32 +23,20 @@ namespace SharpLayout.ImageRendering
         public void DrawImage(Func<Stream> imageContent, double x, double y)
         {
             using (var stream = imageContent())
-                if (PdfReader.TestPdfFile(stream) <= 0)
-                    using (var image = System.Drawing.Image.FromStream(stream))
-                        graphics.DrawImage(image, (float) x, (float) y,
-                            GetDistance(image, image.Width),
-                            GetDistance(image, image.Height));
-                else
-                    using (var image = XImage.FromStream(stream))
-                        DrawMissingImage(x, y,
-                            image.PointWidth,
-                            image.PointHeight);
+            using (var image = System.Drawing.Image.FromStream(stream))
+                graphics.DrawImage(image, (float)x, (float)y,
+                    GetDistance(image, image.Width),
+                    GetDistance(image, image.Height));
         }
 
         public void DrawImage(Func<Stream> imageContent, double x, double y,
             Func<double, double> width, Func<double, double> height)
         {
             using (var stream = imageContent())
-                if (PdfReader.TestPdfFile(stream) <= 0)
-                    using (var image = System.Drawing.Image.FromStream(stream))
-                        graphics.DrawImage(image, (float) x, (float) y,
-                            (float) width(GetDistance(image, image.Width)),
-                            (float) height(GetDistance(image, image.Height)));
-                else
-                    using (var image = XImage.FromStream(stream))
-                        DrawMissingImage(x, y,
-                            width(image.PointWidth),
-                            height(image.PointHeight));
+            using (var image = System.Drawing.Image.FromStream(stream))
+                graphics.DrawImage(image, (float)x, (float)y,
+                    (float)width(GetDistance(image, image.Width)),
+                    (float)height(GetDistance(image, image.Height)));
         }
 
         private static float GetDistance(System.Drawing.Image image, int distance)
