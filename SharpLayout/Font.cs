@@ -20,10 +20,12 @@ namespace SharpLayout
 
         public FontKey Key { get; }
 
-        public Font(FontFamilyInfo familyInfo, double emSize, XFontStyle style, XPdfFontOptions pdfOptions)
+        public Font(FontFamilyInfo familyInfo, double size, XFontStyle style, XPdfFontOptions pdfOptions)
         {
             FamilyInfo = familyInfo;
-            XFont = GetXFont(familyInfo, emSize, style, pdfOptions, out  var key);
+            Size = size;
+            Style = style;
+            XFont = GetXFont(familyInfo, size, style, pdfOptions, out  var key);
             Key = key;
             Metrics = FontStorage.GetMetrics(this);
         }
@@ -40,10 +42,10 @@ namespace SharpLayout
         
         public bool Strikeout => XFont.Strikeout;
 
-        public double Size => XFont.Size;
-
-        public XFontStyle Style => XFont.Style;
-
+        public double Size { get; }
+        
+        public XFontStyle Style { get; }
+        
         public XPdfFontOptions PdfOptions => XFont.PdfOptions;
 
         public bool Bold => XFont.Bold;
