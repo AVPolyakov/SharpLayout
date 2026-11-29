@@ -71,14 +71,14 @@ public class NativePdfGraphics : IGraphics
 
     public void DrawLine(Pen pen, double x1, double y1, double x2, double y2)
     {
-        _page.DrawLine(ToColor(pen.Color), pen.Width, x1, y1, x2, y2, GetDashPattern(pen));   
+        _page.DrawLine(pen.Color, pen.Width, x1, y1, x2, y2, GetDashPattern(pen));   
     }
     
     public void DrawRectangle(Brush brush, double x, double y, double width, double height)
     {
         if (brush is SolidBrush solid)
         {
-            _page.DrawRectangle(ToColor(solid.Color), x, y, width, height);
+            _page.DrawRectangle(solid.Color, x, y, width, height);
         }
     }
 
@@ -90,7 +90,7 @@ public class NativePdfGraphics : IGraphics
             rawPoints[i] = (points[i].X, points[i].Y);
         }
 
-        _page.DrawLines(ToColor(pen.Color), pen.Width, rawPoints, GetDashPattern(pen));
+        _page.DrawLines(pen.Color, pen.Width, rawPoints, GetDashPattern(pen));
     }
     
     private static readonly double[] _dashPattern = { 3.0, 1.0 };
@@ -110,10 +110,7 @@ public class NativePdfGraphics : IGraphics
             _ => null
         };
     }
-    
-    private static Color ToColor(XColor xColor)
-        => new Color(xColor.R, xColor.G, xColor.B, (byte)Math.Round(xColor.A * 255));
-    
+
     public double MeasureStringWidth(string text, Font font)
     {
         return font.Metrics.MeasureStringWidth(text, font.Size);

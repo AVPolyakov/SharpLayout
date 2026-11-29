@@ -4,7 +4,7 @@ namespace SharpLayout
 {
     public class Pen
     {
-        public XColor Color { get; set; }
+        public Color Color { get; set; }
         public double Width { get; set; }
         public DashStyle DashStyle { get; set; }
         
@@ -19,7 +19,7 @@ namespace SharpLayout
             }
         }
 
-        public Pen(XColor color, double width)
+        public Pen(Color color, double width)
         {
             Color = color;
             Width = width;

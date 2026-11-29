@@ -146,7 +146,7 @@ namespace SharpLayout
             return this;
         }
 
-        public Table Border(double? value) => Border(value.ToOption().Select(_ => new Pen(XColors.Black, _)));
+        public Table Border(double? value) => Border(value.ToOption().Select(_ => new Pen(Colors.Black, _)));
 
 	    private HorizontalAlign? contentAlign;
 	    public HorizontalAlign? ContentAlign() => contentAlign;

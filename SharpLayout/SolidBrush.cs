@@ -4,9 +4,9 @@ namespace SharpLayout
 {
     public class SolidBrush : Brush
     {
-        public XColor Color { get; }
+        public Color Color { get; }
 
-        public SolidBrush(XColor color)
+        public SolidBrush(Color color)
         {
             Color = color;
         }

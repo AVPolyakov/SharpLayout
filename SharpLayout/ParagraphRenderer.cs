@@ -227,7 +227,7 @@ namespace SharpLayout
 
         private static Brush CalculateBrush(this Span span, Document document, Table table)
 	    {
-		    if (!span.FontOrNone(table).HasValue) return new SolidBrush(XColor.FromArgb(255, 0, 255));
+		    if (!span.FontOrNone(table).HasValue) return new SolidBrush(Color.FromArgb(255, 0, 255));
 		    if (span.Text(table).ExpressionVisible(document)) return Brushes.Red;
 		    return span.Brush().ValueOr(Brushes.Black);
 	    }

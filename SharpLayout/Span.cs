@@ -112,9 +112,9 @@ namespace SharpLayout
             return this;
         }
 
-        private XColor? backgroundColor;
-        public XColor? BackgroundColor() => backgroundColor;
-        public Span BackgroundColor(XColor? value)
+        private Color? backgroundColor;
+        public Color? BackgroundColor() => backgroundColor;
+        public Span BackgroundColor(Color? value)
         {
             backgroundColor = value;
             return this;

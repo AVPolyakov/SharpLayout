@@ -1057,12 +1057,12 @@ Other header", Styles.TimesNewRoman10));
             var r1 = table.AddRow();
             var r2 = table.AddRow();
             var r3 = table.AddRow();
-            r1[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashStyle = DashStyle.Dash})
+            r1[c1].Border(Bottom, new Pen(Colors.Black, BorderWidth * 2) {DashStyle = DashStyle.Dash})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
             //How to: Draw a Custom Dashed Line https://docs.microsoft.com/en-us/dotnet/framework/winforms/advanced/how-to-draw-a-custom-dashed-line
-            r2[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {3d, 3d}})
+            r2[c1].Border(Bottom, new Pen(Colors.Black, BorderWidth * 2) {DashPattern = new[] {3d, 3d}})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
-            r3[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {5d, 5d}})
+            r3[c1].Border(Bottom, new Pen(Colors.Black, BorderWidth * 2) {DashPattern = new[] {5d, 5d}})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
             Assert(nameof(DashBorders), document);
         }
@@ -1078,7 +1078,7 @@ Other header", Styles.TimesNewRoman10));
                 RightMargin = Cm(1)                
             }));
             section.Add(new Paragraph()
-                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("interfaces", TimesNewRoman10Bold))
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
@@ -1088,7 +1088,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
-                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" class.", Styles.TimesNewRoman10)));
             Assert(nameof(SpanBackgroundColor), document);
@@ -1116,7 +1116,7 @@ Other header", Styles.TimesNewRoman10));
                     "composition will work, your designs will become needlessly complicated. ",
                     new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Justify).TextIndent(Cm(1))
-                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("interfaces", TimesNewRoman10Bold))
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
@@ -1126,7 +1126,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
-                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" class.", Styles.TimesNewRoman10)));
             section.Add(new Paragraph().TextIndent(Cm(1))
@@ -1178,7 +1178,7 @@ Other header", Styles.TimesNewRoman10));
                     "composition will work, your designs will become needlessly complicated. ",
                     new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Justify)
-                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("interfaces", TimesNewRoman10Bold))
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
@@ -1188,7 +1188,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
-                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                    "variables should you change to an ", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" class.", Styles.TimesNewRoman10)));
             Assert(nameof(HorizontalAlign_Justify), document);
@@ -1250,7 +1250,7 @@ Other header", Styles.TimesNewRoman10));
                     "composition will work, your designs will become needlessly complicated. " +
                     "Choose composition first when creating new classes from existing classes. Only if ",
                     Styles.TimesNewRoman10)
-                .Add(new Span("inheritance", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
+                .Add(new Span("inheritance", Styles.TimesNewRoman10).BackgroundColor(Colors.LightGray))
                 .Add(" is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. " +
                     "Choose composition first when creating new classes from existing classes. Only if " +
@@ -1377,7 +1377,7 @@ Other header", Styles.TimesNewRoman10));
             var c1 = table.AddColumn(Cm(1));
             var c2 = table.AddColumn(Cm(1));
             var r1 = table.AddRow().Height(Cm(1));
-            r1[c1].Colspan(c2).Rowspan(2).BackgroundColor(XColors.LightGray)
+            r1[c1].Colspan(c2).Rowspan(2).BackgroundColor(Colors.LightGray)
                 .Add(TimesNewRoman10("123456789012345678901234567890123456789012345678901234567890"));
             table.AddRow().Height(Cm(1));
             var r3 = table.AddRow().Height(Cm(1));

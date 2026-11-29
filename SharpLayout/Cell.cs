@@ -73,11 +73,11 @@ namespace SharpLayout
             return this;
         }
 
-        public Cell Border(Direction direction, double value) => Border(direction, new Pen(XColors.Black, value));
+        public Cell Border(Direction direction, double value) => Border(direction, new Pen(Colors.Black, value));
 
-        private XColor? backgroundColor;
-        public XColor? BackgroundColor() => backgroundColor;
-        public Cell BackgroundColor(XColor? value)
+        private Color? backgroundColor;
+        public Color? BackgroundColor() => backgroundColor;
+        public Cell BackgroundColor(Color? value)
         {
             backgroundColor = value;
             return this;

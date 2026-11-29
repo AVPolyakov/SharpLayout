@@ -1127,7 +1127,7 @@ namespace SharpLayout
             });
         }
 
-        private static Func<CellInfo, Option<XColor>> BackgroundColor(this Table table, Dictionary<CellInfo, List<BackgroundTuple>> backgroundColorDictionary)
+        private static Func<CellInfo, Option<Color>> BackgroundColor(this Table table, Dictionary<CellInfo, List<BackgroundTuple>> backgroundColorDictionary)
         {
             return cell => backgroundColorDictionary.Get(cell).Select(list => {
                 if (list.Count > 1)
@@ -1149,10 +1149,10 @@ namespace SharpLayout
 
         private class BackgroundTuple
         {
-            public XColor Color { get; }
+            public Color Color { get; }
             public CellInfo CellInfo { get; }
 
-            public BackgroundTuple(XColor color, CellInfo cellInfo)
+            public BackgroundTuple(Color color, CellInfo cellInfo)
             {
                 Color = color;
                 CellInfo = cellInfo;
@@ -1238,7 +1238,7 @@ namespace SharpLayout
         {
             public Table Table { get; }
             public Func<CellInfo, Option<Pen>> RightBorderFunc { get; }
-            public Func<CellInfo, Option<XColor>> BackgroundColor { get; }
+            public Func<CellInfo, Option<Color>> BackgroundColor { get; }
             public HashSet<int> TableHeaderRows { get; }
             public HashSet<int> KeepWithRows { get; }
             public HashSet<int> MergedRows { get; }
@@ -1253,7 +1253,7 @@ namespace SharpLayout
                 Func<CellInfo, Option<Pen>> bottomBorderFunc,
                 Dictionary<int, double> maxHeights, Func<CellInfo, Option<Pen>> leftBorderFunc,
                 Func<CellInfo, Option<Pen>> rightBorderFunc,
-                Func<CellInfo, Option<XColor>> backgroundColor, HashSet<int> tableHeaderRows,
+                Func<CellInfo, Option<Color>> backgroundColor, HashSet<int> tableHeaderRows,
                 HashSet<int> keepWithRows,
                 HashSet<int> mergedRows, List<Table>[] footnotes)
             {
@@ -1293,7 +1293,7 @@ namespace SharpLayout
             var innerHeight = paragraph.GetInnerHeight(xGraphics, info.Table, row, column, info.RightBorderFunc, mode, document, rowCaches, drawCaches);
             var innerWidth = paragraph.GetInnerWidth(width);
             if (innerWidth > 0 && innerHeight > 0)
-                FillRectangle(drawer, XColor.FromArgb(32, 0, 0, 255),
+                FillRectangle(drawer, Color.FromArgb(32, 0, 0, 255),
                     x + paragraph.LeftMargin().ToOption().ValueOr(0),
                     y + paragraph.TopMargin().ToOption().ValueOr(0),
                     innerWidth, innerHeight);
@@ -1305,8 +1305,8 @@ namespace SharpLayout
             if (document.CellsAreHighlighted && info.Table.Highlighted())
             {
                 var color = (row + column.Index) % 2 == 1
-                    ? XColor.FromArgb(32, 127, 127, 127)
-                    : XColor.FromArgb(32, 0, 255, 0);
+                    ? Color.FromArgb(32, 127, 127, 127)
+                    : Color.FromArgb(32, 0, 255, 0);
                 var height = info.MaxHeights[row] - bottomBorder.Select(_ => _.Width).ValueOr(0);
                 var width = column.Width - info.RightBorderFunc(new CellInfo(row, column.Index)).Select(_ => _.Width).ValueOr(0);
                 FillRectangle(drawer, color, x, y, width, height);
@@ -1314,8 +1314,8 @@ namespace SharpLayout
             if (document.R1C1AreVisible)
             {
                 var font = new Font(DefaultFontFamilies.Roboto, 10, FontStyle.Regular);
-                var redBrush = new SolidBrush(XColor.FromArgb(200, 255, 0, 0));
-                var purpleBrush = new SolidBrush(XColor.FromArgb(200, 87, 0, 127));
+                var redBrush = new SolidBrush(Color.FromArgb(200, 255, 0, 0));
+                var purpleBrush = new SolidBrush(Color.FromArgb(200, 87, 0, 127));
                 if (column.Index == 0)
                 {
                     var text = $"r{row + 1}";
@@ -1352,12 +1352,12 @@ namespace SharpLayout
             var width = column.Width - info.RightBorderFunc(new CellInfo(row, column.Index)).Select(_ => _.Width).ValueOr(0);
             drawer.DrawString(text,
                 font,
-                new SolidBrush(XColor.FromArgb(128, 0, 0, 255)),
+                new SolidBrush(Color.FromArgb(128, 0, 0, 255)),
                 x + width - xGraphics.MeasureStringWidth(text, font),
                 y + height);
         }
 
-        private static void FillRectangle(Drawer drawer, XColor color, double x, double y, double width, double height)
+        private static void FillRectangle(Drawer drawer, Color color, double x, double y, double width, double height)
         {
             var lineY = y + height / 2;
             //DrawRectangle does not draw the last pixel sometimes

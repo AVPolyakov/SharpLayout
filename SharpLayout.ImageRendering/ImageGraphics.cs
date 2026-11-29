@@ -128,9 +128,9 @@ namespace SharpLayout.ImageRendering
             throw new InvalidOperationException("Implemented for XSolidBrush only.");
         }
 
-        private static System.Drawing.Color ToGdiColor(XColor color)
+        private static System.Drawing.Color ToGdiColor(Color color)
         {
-            return System.Drawing.Color.FromArgb((int) (color.A * 255), color.R, color.G, color.B);
+            return System.Drawing.Color.FromArgb(color.A, color.R, color.G, color.B);
         }
 
         public void DrawLine(Pen pen, double x1, double y1, double x2, double y2)
