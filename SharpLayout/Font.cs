@@ -18,13 +18,11 @@ namespace SharpLayout
 
         public FontFamilyInfo FamilyInfo { get; }
 
-        private XFont XFont => throw new NotImplementedException();
-
         public double GetHeight() => Metrics.GetHeight(Size);
 
-        public bool Underline => XFont.Underline;
+        public bool Underline => Style.HasFlag(XFontStyle.Underline);
         
-        public bool Strikeout => XFont.Strikeout;
+        public bool Strikeout => Style.HasFlag(XFontStyle.Strikeout);
 
         public double Size { get; }
         
@@ -32,10 +30,10 @@ namespace SharpLayout
         
         public XPdfFontOptions PdfOptions => throw new NotImplementedException();
 
-        public bool Bold => XFont.Bold;
+        public bool Bold => Style.HasFlag(XFontStyle.Bold);
         
-        public bool Italic => XFont.Italic;
+        public bool Italic => Style.HasFlag(XFontStyle.Italic);
 
-        public string Name => XFont.Name;
+        public string Name => FamilyInfo.Name;
     }
 }
