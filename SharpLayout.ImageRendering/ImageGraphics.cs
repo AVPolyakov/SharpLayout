@@ -142,7 +142,7 @@ namespace SharpLayout.ImageRendering
         private static System.Drawing.Pen GetPen(Pen xPen)
         {
             var pen = new System.Drawing.Pen(ToGdiColor(xPen.Color), (float) xPen.Width);
-            if (xPen.DashStyle == XDashStyle.Custom)
+            if (xPen.DashStyle == DashStyle.Custom)
             {
                 var len = xPen.DashPattern == null ? 0 : xPen.DashPattern.Length;
                 var pattern = new float[len];
@@ -151,7 +151,7 @@ namespace SharpLayout.ImageRendering
                 pen.DashPattern = pattern;
             }
             else
-                pen.DashStyle = (DashStyle) xPen.DashStyle;
+                pen.DashStyle = (System.Drawing.Drawing2D.DashStyle) xPen.DashStyle;
             return pen;
         }
 

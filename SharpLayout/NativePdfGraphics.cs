@@ -102,11 +102,11 @@ public class NativePdfGraphics : IGraphics
     {
         return pen.DashStyle switch
         {
-            XDashStyle.Dash => _dashPattern,
-            XDashStyle.Dot => _dotPattern,
-            XDashStyle.DashDot => _dashDotPattern,
-            XDashStyle.DashDotDot => _dashDotDotPattern,
-            XDashStyle.Custom => pen.DashPattern,
+            DashStyle.Dash => _dashPattern,
+            DashStyle.Dot => _dotPattern,
+            DashStyle.DashDot => _dashDotPattern,
+            DashStyle.DashDotDot => _dashDotDotPattern,
+            DashStyle.Custom => pen.DashPattern,
             _ => null
         };
     }

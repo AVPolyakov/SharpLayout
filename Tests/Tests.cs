@@ -1057,7 +1057,7 @@ Other header", Styles.TimesNewRoman10));
             var r1 = table.AddRow();
             var r2 = table.AddRow();
             var r3 = table.AddRow();
-            r1[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashStyle = XDashStyle.Dash})
+            r1[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashStyle = DashStyle.Dash})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
             //How to: Draw a Custom Dashed Line https://docs.microsoft.com/en-us/dotnet/framework/winforms/advanced/how-to-draw-a-custom-dashed-line
             r2[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {3d, 3d}})

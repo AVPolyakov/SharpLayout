@@ -6,7 +6,7 @@ namespace SharpLayout
     {
         public XColor Color { get; set; }
         public double Width { get; set; }
-        public XDashStyle DashStyle { get; set; }
+        public DashStyle DashStyle { get; set; }
         
         private double[] _dashPattern;
         public double[] DashPattern
@@ -15,7 +15,7 @@ namespace SharpLayout
             set
             {
                 _dashPattern = value;
-                DashStyle = XDashStyle.Custom;
+                DashStyle = DashStyle.Custom;
             }
         }
 
@@ -23,7 +23,7 @@ namespace SharpLayout
         {
             Color = color;
             Width = width;
-            DashStyle = XDashStyle.Solid;
+            DashStyle = DashStyle.Solid;
         }
     }
 }
