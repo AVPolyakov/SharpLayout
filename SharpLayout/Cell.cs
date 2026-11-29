@@ -32,39 +32,39 @@ namespace SharpLayout
             return this;
         }
 
-        private Option<XPen> leftBorder;
-        public Option<XPen> LeftBorder() => leftBorder;
-        public Cell LeftBorder(Option<XPen> value)
+        private Option<Pen> leftBorder;
+        public Option<Pen> LeftBorder() => leftBorder;
+        public Cell LeftBorder(Option<Pen> value)
         {
             leftBorder = value;
             return this;
         }
 
-        private Option<XPen> rightBorder;
-        public Option<XPen> RightBorder() => rightBorder;
-        public Cell RightBorder(Option<XPen> value)
+        private Option<Pen> rightBorder;
+        public Option<Pen> RightBorder() => rightBorder;
+        public Cell RightBorder(Option<Pen> value)
         {
             rightBorder = value;
             return this;
         }
 
-        private Option<XPen> topBorder;
-        public Option<XPen> TopBorder() => topBorder;
-        public Cell TopBorder(Option<XPen> value)
+        private Option<Pen> topBorder;
+        public Option<Pen> TopBorder() => topBorder;
+        public Cell TopBorder(Option<Pen> value)
         {
             topBorder = value;
             return this;
         }
 
-        private Option<XPen> bottomBorder;
-        public Option<XPen> BottomBorder() => bottomBorder;
-        public Cell BottomBorder(Option<XPen> value)
+        private Option<Pen> bottomBorder;
+        public Option<Pen> BottomBorder() => bottomBorder;
+        public Cell BottomBorder(Option<Pen> value)
         {
             bottomBorder = value;
             return this;
         }
 
-        public Cell Border(Direction direction, XPen value)
+        public Cell Border(Direction direction, Pen value)
         {
             if (direction.HasFlag(Left)) LeftBorder(value);
             if (direction.HasFlag(Right)) RightBorder(value);
@@ -73,7 +73,7 @@ namespace SharpLayout
             return this;
         }
 
-        public Cell Border(Direction direction, double value) => Border(direction, new XPen(XColors.Black, value));
+        public Cell Border(Direction direction, double value) => Border(direction, new Pen(XColors.Black, value));
 
         private XColor? backgroundColor;
         public XColor? BackgroundColor() => backgroundColor;

@@ -69,7 +69,7 @@ public class NativePdfGraphics : IGraphics
         }
     }
 
-    public void DrawLine(XPen pen, double x1, double y1, double x2, double y2)
+    public void DrawLine(Pen pen, double x1, double y1, double x2, double y2)
     {
         _page.DrawLine(ToColor(pen.Color), pen.Width, x1, y1, x2, y2, GetDashPattern(pen));   
     }
@@ -82,7 +82,7 @@ public class NativePdfGraphics : IGraphics
         }
     }
 
-    public void DrawLines(XPen pen, Point[] points)
+    public void DrawLines(Pen pen, Point[] points)
     {
         var rawPoints = new (double X, double Y)[points.Length];
         for (int i = 0; i < points.Length; i++)
@@ -98,7 +98,7 @@ public class NativePdfGraphics : IGraphics
     private static readonly double[] _dashDotPattern = { 3.0, 1.0, 1.0, 1.0 };
     private static readonly double[] _dashDotDotPattern = { 3.0, 1.0, 1.0, 1.0, 1.0, 1.0 };
 
-    private static double[] GetDashPattern(XPen pen)
+    private static double[] GetDashPattern(Pen pen)
     {
         return pen.DashStyle switch
         {

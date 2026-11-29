@@ -7,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using PdfSharp.Drawing;
-using PdfSharp.Fonts;
 
 namespace SharpLayout.ImageRendering
 {
@@ -134,34 +133,15 @@ namespace SharpLayout.ImageRendering
             return System.Drawing.Color.FromArgb((int) (color.A * 255), color.R, color.G, color.B);
         }
 
-        public void DrawLine(XPen pen, double x1, double y1, double x2, double y2)
+        public void DrawLine(Pen pen, double x1, double y1, double x2, double y2)
         {
             graphics.DrawLine(GetPen(pen),
                 (float) x1, (float) y1, (float) x2, (float) y2);
         }
-
-        public static LineCap ToLineCap(XLineCap lineCap)
+        
+        private static System.Drawing.Pen GetPen(Pen xPen)
         {
-            return gdiLineCap[(int)lineCap];
-        }
-
-        private static readonly LineCap[] gdiLineCap = {LineCap.Flat, LineCap.Round, LineCap.Square};
-
-        public static LineJoin ToLineJoin(XLineJoin lineJoin)
-        {
-            return gdiLineJoin[(int)lineJoin];
-        }
-
-        private static readonly LineJoin[] gdiLineJoin = {LineJoin.Miter, LineJoin.Round, LineJoin.Bevel};
-
-        private static Pen GetPen(XPen xPen)
-        {
-            var pen = new Pen(ToGdiColor(xPen.Color), (float) xPen.Width);
-            var lineCap = ToLineCap(xPen.LineCap);
-            pen.StartCap = lineCap;
-            pen.EndCap = lineCap;
-            pen.LineJoin = ToLineJoin(xPen.LineJoin);
-            pen.DashOffset = (float) xPen.DashOffset;
+            var pen = new System.Drawing.Pen(ToGdiColor(xPen.Color), (float) xPen.Width);
             if (xPen.DashStyle == XDashStyle.Custom)
             {
                 var len = xPen.DashPattern == null ? 0 : xPen.DashPattern.Length;
@@ -180,7 +160,7 @@ namespace SharpLayout.ImageRendering
             graphics.FillRectangle(GetBrush(brush), (float) x, (float) y, (float) width, (float) height);
         }
 
-        public void DrawLines(XPen pen, Point[] points)
+        public void DrawLines(Pen pen, Point[] points)
         {
             graphics.DrawLines(GetPen(pen), points.Select(_ => new PointF((float)_.X, (float)_.Y)).ToArray());
         }

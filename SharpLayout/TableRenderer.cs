@@ -656,7 +656,7 @@ namespace SharpLayout
             }
         }
 
-        private static void DrawHorizontalLine(this Drawer drawer, XPen pen,
+        private static void DrawHorizontalLine(this Drawer drawer, Pen pen,
             double x1, double y1, double x2, Option<double> leftBorder, bool bendRight)
         {
             if (leftBorder.HasValue)
@@ -702,7 +702,7 @@ namespace SharpLayout
             }
         }
 
-        private static void DrawVerticalLine(this Drawer drawer, XPen pen, double x1, double y1, double y2, bool toRight)
+        private static void DrawVerticalLine(this Drawer drawer, Pen pen, double x1, double y1, double y2, bool toRight)
         {
             var d = pen.Width / 2;
             if (toRight)
@@ -791,7 +791,7 @@ namespace SharpLayout
                 tableInfo.Table.LeftMargin().ToOption().ValueOr(0) + tableInfo.Table.RightMargin().ToOption().ValueOr(0);
         }
 
-        private static double MaxBottomBorder(int rowIndex, Table table, Func<CellInfo, Option<XPen>> bottomBorderFunc)
+        private static double MaxBottomBorder(int rowIndex, Table table, Func<CellInfo, Option<Pen>> bottomBorderFunc)
         {
             return table.Columns.Max(column => bottomBorderFunc(new CellInfo(rowIndex, column.Index)).Select(_ => _.Width).ValueOr(0));
         }
@@ -835,7 +835,7 @@ namespace SharpLayout
                     keepWithRows.Add(i);
         }
 
-        private static double ContentWidth(this Table table, int row, Column column, Func<CellInfo, Option<XPen>> rightBorderFunc,
+        private static double ContentWidth(this Table table, int row, Column column, Func<CellInfo, Option<Pen>> rightBorderFunc,
 	        Dictionary<Table, RowCache> rowCaches)
             => table.Find(new CellInfo(row, column.Index), rowCaches).SelectMany(_ => _.Colspan().ToOption()).Match(
                 colspan => column.Width
@@ -843,15 +843,15 @@ namespace SharpLayout
                     - table.BorderWidth(row, column, column.Index + colspan - 1, rightBorderFunc, rowCaches),
                 () => column.Width - table.BorderWidth(row, column, column.Index, rightBorderFunc, rowCaches));
 
-        private static double BorderWidth(this Table table, int row, Column column, int rightColumn, Func<CellInfo, Option<XPen>> rightBorderFunc,
+        private static double BorderWidth(this Table table, int row, Column column, int rightColumn, Func<CellInfo, Option<Pen>> rightBorderFunc,
 	        Dictionary<Table, RowCache> rowCaches)
             => table.Find(new CellInfo(row, column.Index), rowCaches).SelectMany(_ => _.Rowspan().ToOption()).Match(
                 rowspan => Range(row, rowspan)
                     .Max(i => rightBorderFunc(new CellInfo(i, rightColumn)).Select(_ => _.Width).ValueOr(0)),
                 () => rightBorderFunc(new CellInfo(row, rightColumn)).Select(_ => _.Width).ValueOr(0));
 
-        private static Dictionary<int, double> MaxHeights(this Table table, IGraphics graphics, Func<CellInfo, Option<XPen>> rightBorderFunc,
-            Func<CellInfo, Option<XPen>> bottomBorderFunc, Dictionary<Table, TableInfo> tableInfos, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches,
+        private static Dictionary<int, double> MaxHeights(this Table table, IGraphics graphics, Func<CellInfo, Option<Pen>> rightBorderFunc,
+            Func<CellInfo, Option<Pen>> bottomBorderFunc, Dictionary<Table, TableInfo> tableInfos, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches,
             Section section, DrawCache drawCaches)
         {
             var cellContentsByBottomRow = new Dictionary<CellInfo, CellInfo>();
@@ -940,19 +940,19 @@ namespace SharpLayout
         }
 
         private static double GetParagraphHeight(this Paragraph paragraph, int row, Column column, Table table, IGraphics graphics,
-            Func<CellInfo, Option<XPen>> rightBorderFunc, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches, DrawCache drawCaches)
+            Func<CellInfo, Option<Pen>> rightBorderFunc, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches, DrawCache drawCaches)
         {
             return paragraph.GetInnerHeight(graphics, table, row, column, rightBorderFunc, mode, document, rowCaches, drawCaches) +
                 paragraph.TopMargin().ToOption().ValueOr(0) + paragraph.BottomMargin().ToOption().ValueOr(0);
         }
 
         private static double GetInnerHeight(this Paragraph paragraph, IGraphics graphics, Table table, int row, Column column,
-            Func<CellInfo, Option<XPen>> rightBorderFunc, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches, DrawCache drawCaches)
+            Func<CellInfo, Option<Pen>> rightBorderFunc, TextMode mode, Document document, Dictionary<Table, RowCache> rowCaches, DrawCache drawCaches)
         {
             return ParagraphRenderer.GetHeight(graphics, paragraph, table.ContentWidth(row, column, rightBorderFunc, rowCaches), mode, document, table, drawCaches);
         }
 
-        private static Func<CellInfo, Option<XPen>> RightBorder(this Table table, HashSet<CellInfo> rightMergedCells, 
+        private static Func<CellInfo, Option<Pen>> RightBorder(this Table table, HashSet<CellInfo> rightMergedCells, 
             Dictionary<CellInfo, List<BorderTuple>> rightBorderDictionary)
         {
             return cell => rightBorderDictionary.Get(cell).Select(list => {
@@ -961,9 +961,9 @@ namespace SharpLayout
                 else
                     return list[0].Value;
             }).Match(_ => _, () => {
-                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<XPen>();
-                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<XPen>();
-                if (rightMergedCells.Contains(new CellInfo(cell.RowIndex, cell.ColumnIndex + 1))) return new Option<XPen>();
+                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<Pen>();
+                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<Pen>();
+                if (rightMergedCells.Contains(new CellInfo(cell.RowIndex, cell.ColumnIndex + 1))) return new Option<Pen>();
                 return table.Border();
             });
         }
@@ -1020,7 +1020,7 @@ namespace SharpLayout
                 rightMergedCells.Add(new CellInfo(i, j));
         }
 
-        private static Func<CellInfo, Option<XPen>> BottomBorder(this Table table, HashSet<CellInfo> bottomMergedCells, Dictionary<CellInfo, List<BorderTuple>> bottomBorderDictionary)
+        private static Func<CellInfo, Option<Pen>> BottomBorder(this Table table, HashSet<CellInfo> bottomMergedCells, Dictionary<CellInfo, List<BorderTuple>> bottomBorderDictionary)
         {
             return cell => bottomBorderDictionary.Get(cell).Select(list => {
                 if (list.Count > 1)
@@ -1028,9 +1028,9 @@ namespace SharpLayout
                 else
                     return list[0].Value;
             }).Match(_ => _, () => {
-                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<XPen>();
-                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<XPen>();
-                if (bottomMergedCells.Contains(new CellInfo(cell.RowIndex + 1, cell.ColumnIndex))) return new Option<XPen>();
+                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<Pen>();
+                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<Pen>();
+                if (bottomMergedCells.Contains(new CellInfo(cell.RowIndex + 1, cell.ColumnIndex))) return new Option<Pen>();
                 return table.Border();
             });
         }
@@ -1067,7 +1067,7 @@ namespace SharpLayout
             }
         }
 
-        private static Func<CellInfo, Option<XPen>> LeftBorder(this Table table, Dictionary<CellInfo, List<BorderTuple>> leftBorderDictionary)
+        private static Func<CellInfo, Option<Pen>> LeftBorder(this Table table, Dictionary<CellInfo, List<BorderTuple>> leftBorderDictionary)
         {
             return cell => leftBorderDictionary.Get(cell).Select(list => {
                 if (list.Count > 1)
@@ -1075,8 +1075,8 @@ namespace SharpLayout
                 else
                     return list[0].Value;
             }).Match(_ => _, () => {
-                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<XPen>();
-                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<XPen>();
+                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<Pen>();
+                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<Pen>();
                 return table.Border();
             });
         }
@@ -1097,7 +1097,7 @@ namespace SharpLayout
             }
         }
 
-        private static Func<CellInfo, Option<XPen>> TopBorder(this Table table, Dictionary<Table, RowCache> rowCaches)
+        private static Func<CellInfo, Option<Pen>> TopBorder(this Table table, Dictionary<Table, RowCache> rowCaches)
         {
             var result = new Dictionary<CellInfo, List<BorderTuple>>();
             foreach (var column in table.Columns)
@@ -1121,8 +1121,8 @@ namespace SharpLayout
                 else
                     return list[0].Value;
             }).Match(_ => _, () => {
-                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<XPen>();
-                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<XPen>();
+                if (cell.ColumnIndex < 0 || cell.ColumnIndex >= table.Columns.Count) return new Option<Pen>();
+                if (cell.RowIndex < 0 || cell.RowIndex >= table.RowFuncs.Count) return new Option<Pen>();
                 return table.Border();
             });
         }
@@ -1237,22 +1237,22 @@ namespace SharpLayout
         private class TableInfo
         {
             public Table Table { get; }
-            public Func<CellInfo, Option<XPen>> RightBorderFunc { get; }
+            public Func<CellInfo, Option<Pen>> RightBorderFunc { get; }
             public Func<CellInfo, Option<XColor>> BackgroundColor { get; }
             public HashSet<int> TableHeaderRows { get; }
             public HashSet<int> KeepWithRows { get; }
             public HashSet<int> MergedRows { get; }
             public List<Table>[] Footnotes { get; }
-            public Func<CellInfo, Option<XPen>> LeftBorderFunc { get; }
-            public Func<CellInfo, Option<XPen>> TopBorderFunc { get; }
-            public Func<CellInfo, Option<XPen>> BottomBorderFunc { get; }
+            public Func<CellInfo, Option<Pen>> LeftBorderFunc { get; }
+            public Func<CellInfo, Option<Pen>> TopBorderFunc { get; }
+            public Func<CellInfo, Option<Pen>> BottomBorderFunc { get; }
             public Dictionary<int, double> MaxHeights { get; }
             public double MaxLeftBorder { get; }
 
-            public TableInfo(Table table, Func<CellInfo, Option<XPen>> topBorderFunc,
-                Func<CellInfo, Option<XPen>> bottomBorderFunc,
-                Dictionary<int, double> maxHeights, Func<CellInfo, Option<XPen>> leftBorderFunc,
-                Func<CellInfo, Option<XPen>> rightBorderFunc,
+            public TableInfo(Table table, Func<CellInfo, Option<Pen>> topBorderFunc,
+                Func<CellInfo, Option<Pen>> bottomBorderFunc,
+                Dictionary<int, double> maxHeights, Func<CellInfo, Option<Pen>> leftBorderFunc,
+                Func<CellInfo, Option<Pen>> rightBorderFunc,
                 Func<CellInfo, Option<XColor>> backgroundColor, HashSet<int> tableHeaderRows,
                 HashSet<int> keepWithRows,
                 HashSet<int> mergedRows, List<Table>[] footnotes)
@@ -1277,10 +1277,10 @@ namespace SharpLayout
 
         private class BorderTuple
         {
-            public XPen Value { get; }
+            public Pen Value { get; }
             public CellInfo CellInfo { get; }
 
-            public BorderTuple(XPen value, CellInfo cellInfo)
+            public BorderTuple(Pen value, CellInfo cellInfo)
             {
                 Value = value;
                 CellInfo = cellInfo;
@@ -1299,7 +1299,7 @@ namespace SharpLayout
                     innerWidth, innerHeight);
         }
 
-        private static void HighlightCells(IGraphics xGraphics, TableInfo info, Option<XPen> bottomBorder, int row, Column column, double x, double y,
+        private static void HighlightCells(IGraphics xGraphics, TableInfo info, Option<Pen> bottomBorder, int row, Column column, double x, double y,
             double tableY, Drawer drawer, Document document)
         {
             if (document.CellsAreHighlighted && info.Table.Highlighted())
@@ -1339,7 +1339,7 @@ namespace SharpLayout
             }
         }
 
-        private static void HighlightCellLine(IGraphics xGraphics, TableInfo info, Option<XPen> bottomBorder, int row, Column column, double x, double y, Document document,
+        private static void HighlightCellLine(IGraphics xGraphics, TableInfo info, Option<Pen> bottomBorder, int row, Column column, double x, double y, Document document,
             Drawer drawer, Dictionary<Table, RowCache> rowCaches)
         {
             if (!document.CellLineNumbersAreVisible) return;
@@ -1361,7 +1361,7 @@ namespace SharpLayout
         {
             var lineY = y + height / 2;
             //DrawRectangle does not draw the last pixel sometimes
-            drawer.DrawLine(new XPen(color, height), x, lineY, x + width, lineY);
+            drawer.DrawLine(new Pen(color, height), x, lineY, x + width, lineY);
         }
     }
 }

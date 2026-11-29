@@ -9,9 +9,9 @@ namespace SharpLayout
         void DrawImage(Func<Stream> imageContent, double x, double y);
         void DrawImage(Func<Stream> imageContent, double x, double y, Func<double, double> width, Func<double, double> height);
         void DrawString(string s, Font font, XBrush brush, double x, double y);
-        void DrawLine(XPen pen, double x1, double y1, double x2, double y2);
+        void DrawLine(Pen pen, double x1, double y1, double x2, double y2);
         void DrawRectangle(XBrush brush, double x, double y, double width, double height);
         double MeasureStringWidth(string text, Font font);
-        void DrawLines(XPen pen, Point[] points);
+        void DrawLines(Pen pen, Point[] points);
     }
 }

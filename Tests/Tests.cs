@@ -7,7 +7,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Examples;
 using PdfSharp.Drawing;
-using PdfSharp.Fonts;
 using QRCoder;
 using Resources;
 using SharpLayout;
@@ -1058,12 +1057,12 @@ Other header", Styles.TimesNewRoman10));
             var r1 = table.AddRow();
             var r2 = table.AddRow();
             var r3 = table.AddRow();
-            r1[c1].Border(Bottom, new XPen(XColors.Black, BorderWidth * 2) {DashStyle = XDashStyle.Dash})
+            r1[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashStyle = XDashStyle.Dash})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
             //How to: Draw a Custom Dashed Line https://docs.microsoft.com/en-us/dotnet/framework/winforms/advanced/how-to-draw-a-custom-dashed-line
-            r2[c1].Border(Bottom, new XPen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {3d, 3d}})
+            r2[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {3d, 3d}})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
-            r3[c1].Border(Bottom, new XPen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {5d, 5d}})
+            r3[c1].Border(Bottom, new Pen(XColors.Black, BorderWidth * 2) {DashPattern = new[] {5d, 5d}})
                 .Add(new Paragraph().Add("test", Styles.TimesNewRoman10));
             Assert(nameof(DashBorders), document);
         }

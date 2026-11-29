@@ -199,7 +199,7 @@ namespace SharpLayout
                                     widthMultiplier = 0.05d;
                                 }
                                 var lineY = y + baseLine + d * yMultiplier;
-                                drawer.DrawLine(new XPen(solidBrush.Color, font.Size * widthMultiplier),
+                                drawer.DrawLine(new Pen(solidBrush.Color, font.Size * widthMultiplier),
                                     rectangleX, lineY, rectangleX + rectangleWidth, lineY);
                             }
                     }
