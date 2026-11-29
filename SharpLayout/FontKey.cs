@@ -1,6 +1,5 @@
 using System;
 using PdfSharp.Drawing;
-using PdfSharp.Pdf;
 
 namespace SharpLayout
 {
@@ -9,19 +8,17 @@ namespace SharpLayout
         public string Name { get; }
         public double Size { get; }
         public XFontStyle Style { get; }
-        public PdfFontEncoding FontEncoding { get; }
 
-        public FontKey(string name, double size, XFontStyle style, PdfFontEncoding fontEncoding)
+        public FontKey(string name, double size, XFontStyle style)
         {
             Name = name;
             Size = size;
             Style = style;
-            FontEncoding = fontEncoding;
         }
 
         public bool Equals(FontKey other)
         {
-            return string.Equals(Name, other.Name) && Size.Equals(other.Size) && Style == other.Style && FontEncoding == other.FontEncoding;
+            return string.Equals(Name, other.Name) && Size.Equals(other.Size) && Style == other.Style;
         }
 
         public override bool Equals(object obj)
@@ -37,7 +34,6 @@ namespace SharpLayout
                 var hashCode = Name != null ? Name.GetHashCode() : 0;
                 hashCode = hashCode * 397 ^ Size.GetHashCode();
                 hashCode = hashCode * 397 ^ (int) Style;
-                hashCode = hashCode * 397 ^ (int) FontEncoding;
                 return hashCode;
             }
         }

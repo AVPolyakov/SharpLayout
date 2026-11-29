@@ -373,7 +373,7 @@ namespace SharpLayout
 
         private static double BaseLine(Font font, DrawCache drawCache)
         {
-            var key = new FontKey(font.Name, font.Size, font.Style, font.PdfOptions.FontEncoding);
+            var key = new FontKey(font.Name, font.Size, font.Style);
             if (drawCache.BaseLines.TryGetValue(key, out var value)) 
                 return value;
             var metrics = font.Metrics;

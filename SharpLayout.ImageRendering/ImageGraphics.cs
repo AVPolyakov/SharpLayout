@@ -87,7 +87,7 @@ namespace SharpLayout.ImageRendering
 
         private static System.Drawing.Font GetGdiFont(Font font)
         {
-            var key = font.Key;
+            var key = new FontKey(font.FamilyInfo.Name, font.Size, font.Style);;
             if (gdiFontCache.TryGetValue(key, out var value))
                 return value;
 
