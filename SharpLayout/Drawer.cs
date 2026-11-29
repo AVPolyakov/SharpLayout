@@ -15,7 +15,7 @@ namespace SharpLayout
             this.graphics = graphics;            
         }
 
-        public void DrawString(string s, Font font, XBrush brush, double x, double y)
+        public void DrawString(string s, Font font, Brush brush, double x, double y)
         {
             Add(DrawType.Foreground, () => graphics.DrawString(s, font, brush, x, y));
         }
@@ -44,7 +44,7 @@ namespace SharpLayout
             });
         }
 
-        public void DrawRectangle(XBrush brush, double x, double y, double width, double height,
+        public void DrawRectangle(Brush brush, double x, double y, double width, double height,
             DrawType drawType = DrawType.Foreground)
         {
             Add(drawType, () => graphics.DrawRectangle(brush, x, y, width, height));

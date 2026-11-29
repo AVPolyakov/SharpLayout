@@ -176,12 +176,12 @@ namespace SharpLayout
                             rectangleWidth += measureStringWidth;
                         }
                         if (span.BackgroundColor().HasValue)
-                            drawer.DrawRectangle(new XSolidBrush(span.BackgroundColor().Value), rectangleX, y,
+                            drawer.DrawRectangle(new SolidBrush(span.BackgroundColor().Value), rectangleX, y,
                                 rectangleWidth,
                                 maxLineSpace,
                                 DrawType.Background);
                         if (alignment == HorizontalAlign.Justify && span.Font(table).Underline)
-                            if (span.CalculateBrush(document, table) is XSolidBrush solidBrush)
+                            if (span.CalculateBrush(document, table) is SolidBrush solidBrush)
                             {
                                 var metrics = font.Metrics;
                                 var d = metrics.GetHeight(font.Size) * (metrics.CellDescent)
@@ -225,11 +225,11 @@ namespace SharpLayout
             }
         }
 
-        private static XBrush CalculateBrush(this Span span, Document document, Table table)
+        private static Brush CalculateBrush(this Span span, Document document, Table table)
 	    {
-		    if (!span.FontOrNone(table).HasValue) return new XSolidBrush(XColor.FromArgb(255, 0, 255));
-		    if (span.Text(table).ExpressionVisible(document)) return XBrushes.Red;
-		    return span.Brush().ValueOr(XBrushes.Black);
+		    if (!span.FontOrNone(table).HasValue) return new SolidBrush(XColor.FromArgb(255, 0, 255));
+		    if (span.Text(table).ExpressionVisible(document)) return Brushes.Red;
+		    return span.Brush().ValueOr(Brushes.Black);
 	    }
 
 	    private static IEnumerable<Tuple<LinePart, DrawTextPart.Space>> GetSpaces(List<LinePart> lineParts, List<ISoftLinePart> softLineParts, TextMode mode)

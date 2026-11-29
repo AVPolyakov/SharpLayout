@@ -1084,7 +1084,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
                 .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
-                    .Brush(XBrushes.Red))
+                    .Brush(Brushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
@@ -1122,7 +1122,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
                 .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
-                    .Brush(XBrushes.Red))
+                    .Brush(Brushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
@@ -1184,7 +1184,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
                 .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
-                    .Brush(XBrushes.Red))
+                    .Brush(Brushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
                 .Add(new Span(", and only if you’re forced tohave method definitions or member " +
@@ -2060,7 +2060,7 @@ aaaaaaaaa ")
                     .Add(new Span("abstract", TimesNewRoman10Bold))
                     .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
                     .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
-                        .Brush(XBrushes.Red))
+                        .Brush(Brushes.Red))
                     .Add(new Span(" is going to be a baseclass, your first choice should be to make it an ",
                         Styles.TimesNewRoman10))
                     .Add(new Span("interface", TimesNewRoman10Bold))

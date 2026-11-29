@@ -490,7 +490,7 @@ namespace SharpLayout
                     var bottomBorder = info.BottomBorderFunc(new CellInfo(row, column.Index));
                     var backgroundColor = info.BackgroundColor(new CellInfo(cell));
                     if (backgroundColor.HasValue)
-                        drawer.DrawRectangle(new XSolidBrush(backgroundColor.Value), x, y,
+                        drawer.DrawRectangle(new SolidBrush(backgroundColor.Value), x, y,
                             column.Width - info.RightBorderFunc(new CellInfo(row, column.Index)).Select(_ => _.Width).ValueOr(0),
                             info.MaxHeights[row] - bottomBorder.Select(_ => _.Width).ValueOr(0),
                             DrawType.Background);
@@ -1314,8 +1314,8 @@ namespace SharpLayout
             if (document.R1C1AreVisible)
             {
                 var font = new Font(DefaultFontFamilies.Roboto, 10, FontStyle.Regular);
-                var redBrush = new XSolidBrush(XColor.FromArgb(200, 255, 0, 0));
-                var purpleBrush = new XSolidBrush(XColor.FromArgb(200, 87, 0, 127));
+                var redBrush = new SolidBrush(XColor.FromArgb(200, 255, 0, 0));
+                var purpleBrush = new SolidBrush(XColor.FromArgb(200, 87, 0, 127));
                 if (column.Index == 0)
                 {
                     var text = $"r{row + 1}";
@@ -1352,7 +1352,7 @@ namespace SharpLayout
             var width = column.Width - info.RightBorderFunc(new CellInfo(row, column.Index)).Select(_ => _.Width).ValueOr(0);
             drawer.DrawString(text,
                 font,
-                new XSolidBrush(XColor.FromArgb(128, 0, 0, 255)),
+                new SolidBrush(XColor.FromArgb(128, 0, 0, 255)),
                 x + width - xGraphics.MeasureStringWidth(text, font),
                 y + height);
         }

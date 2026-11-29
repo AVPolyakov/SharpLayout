@@ -31,9 +31,9 @@ public class NativePdfGraphics : IGraphics
         _page.DrawImage(img, x, y, w, h);
     }
 
-    public void DrawString(string s, Font font, XBrush brush, double x, double y)
+    public void DrawString(string s, Font font, Brush brush, double x, double y)
     {
-        var color = brush is XSolidBrush solid
+        var color = brush is SolidBrush solid
             ? new Color(solid.Color.R, solid.Color.G, solid.Color.B)
             : Colors.Black;
 
@@ -74,9 +74,9 @@ public class NativePdfGraphics : IGraphics
         _page.DrawLine(ToColor(pen.Color), pen.Width, x1, y1, x2, y2, GetDashPattern(pen));   
     }
     
-    public void DrawRectangle(XBrush brush, double x, double y, double width, double height)
+    public void DrawRectangle(Brush brush, double x, double y, double width, double height)
     {
-        if (brush is XSolidBrush solid)
+        if (brush is SolidBrush solid)
         {
             _page.DrawRectangle(ToColor(solid.Color), x, y, width, height);
         }

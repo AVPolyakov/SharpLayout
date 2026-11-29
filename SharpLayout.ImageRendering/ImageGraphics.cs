@@ -43,7 +43,7 @@ namespace SharpLayout.ImageRendering
             return distance * 72 / image.HorizontalResolution;
         }
 
-        public void DrawString(string s, Font font, XBrush brush, double x, double y)
+        public void DrawString(string s, Font font, Brush brush, double x, double y)
         {
             var metrics = font.Metrics;
             var lineSpace = metrics.GetHeight(font.Size);
@@ -113,15 +113,15 @@ namespace SharpLayout.ImageRendering
             return getStringFormat;
         }
 
-        private static SolidBrush GetBrush(XBrush brush)
+        private static System.Drawing.SolidBrush GetBrush(Brush brush)
         {
-            if (brush is XSolidBrush solidBrush)
+            if (brush is SolidBrush solidBrush)
             {
                 var color = solidBrush.Color;
                 var key = new ColorKey(color.A, color.R, color.G, color.B);
                 if (brushCache.TryGetValue(key, out var value))
                     return value;
-                var result = new SolidBrush(ToGdiColor(color));
+                var result = new System.Drawing.SolidBrush(ToGdiColor(color));
                 brushCache.TryAdd(key, result);
                 return result;
             }
@@ -155,7 +155,7 @@ namespace SharpLayout.ImageRendering
             return pen;
         }
 
-        public void DrawRectangle(XBrush brush, double x, double y, double width, double height)
+        public void DrawRectangle(Brush brush, double x, double y, double width, double height)
         {
             graphics.FillRectangle(GetBrush(brush), (float) x, (float) y, (float) width, (float) height);
         }
@@ -170,8 +170,8 @@ namespace SharpLayout.ImageRendering
             return font.Metrics.MeasureStringWidth(text, font.Size);
         }
         
-        private static readonly ConcurrentDictionary<ColorKey, SolidBrush> brushCache =
-            new ConcurrentDictionary<ColorKey, SolidBrush>();
+        private static readonly ConcurrentDictionary<ColorKey, System.Drawing.SolidBrush> brushCache =
+            new ConcurrentDictionary<ColorKey, System.Drawing.SolidBrush>();
 
         private struct ColorKey : IEquatable<ColorKey>
         {

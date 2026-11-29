@@ -104,9 +104,9 @@ namespace SharpLayout
             return this;
         }
 
-        private Option<XBrush> brush;
-        public Option<XBrush> Brush() => brush;
-        public Span Brush(Option<XBrush> value)
+        private Option<Brush> brush;
+        public Option<Brush> Brush() => brush;
+        public Span Brush(Option<Brush> value)
         {
             brush = value;
             return this;
