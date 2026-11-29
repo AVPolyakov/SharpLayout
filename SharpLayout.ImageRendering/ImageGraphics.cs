@@ -10,6 +10,7 @@ using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
 using PdfSharp.Pdf.IO;
+using SharpLayout.NativePdf;
 
 namespace SharpLayout.ImageRendering
 {
@@ -201,16 +202,9 @@ namespace SharpLayout.ImageRendering
 
         public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
         {
-            return pdfGraphics.MeasureStringWidth(text, font, stringFormat);
+            return font.Metrics.MeasureStringWidth(text, font.Size);
         }
-
-        private static readonly Graphics pdfGraphics = GetPdfGraphics();
-
-        private static Graphics GetPdfGraphics()
-        {
-            return new Graphics(XGraphics.FromPdfPage(new PdfDocument().AddPage()));
-        }
-
+        
         private void DrawMissingImage(double x, double y, double width, double height)
         {
             var fX = (float) x;

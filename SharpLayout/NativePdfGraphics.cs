@@ -116,6 +116,6 @@ public class NativePdfGraphics : IGraphics
     
     public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
     {
-        return FontStorage.GetMetrics(font).MeasureStringWidth(text, font.Size);
+        return font.Metrics.MeasureStringWidth(text, font.Size);
     }
 }
