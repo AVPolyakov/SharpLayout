@@ -442,7 +442,7 @@ namespace SharpLayout
 
         private static double GetCharWidth(this string text, int charIndex, ISoftLinePart part)
         {
-            return part.TrueTypeMetrics.MeasureChar(text[charIndex], part.Font.Size);
+            return part.TrueTypeMetrics.MeasureCharWidth(text[charIndex], part.Font.Size);
         }
 
         private static bool ExpressionVisible(this IValue value, Document document) => document.ExpressionVisible && value.IsExpression;

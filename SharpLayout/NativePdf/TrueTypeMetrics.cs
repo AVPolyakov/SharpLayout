@@ -88,7 +88,7 @@ namespace SharpLayout.NativePdf
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public double MeasureChar(char ch, double fontSize)
+        public double MeasureCharWidth(char ch, double fontSize)
         {
             if (ch < 32)
                 return 0;
