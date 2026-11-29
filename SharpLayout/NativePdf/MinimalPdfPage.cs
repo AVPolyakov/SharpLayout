@@ -41,6 +41,7 @@ namespace SharpLayout.NativePdf
         // Состояние текстового блока, заливки и прозрачности
         private bool _inTextObject;
         private bool _isBoldSimulated;
+        private bool _isItalicSimulated;
         private bool _hasFillColor;
         private Color _currentFillColor;
         private byte _currentAlpha = 255;
@@ -89,6 +90,7 @@ namespace SharpLayout.NativePdf
                     _cmd.Append("0 Tr 0 Tc\n");
                     _isBoldSimulated = false;
                 }
+                _isItalicSimulated = false;
                 _cmd.Append("ET\n");
                 _inTextObject = false;
             }
@@ -235,6 +237,7 @@ namespace SharpLayout.NativePdf
             {
                 _cmd.Append("BT\n");
                 _inTextObject = true;
+                _isItalicSimulated = false;
                 _textCursorX = 0;
                 _textCursorY = 0;
             }
@@ -275,15 +278,64 @@ namespace SharpLayout.NativePdf
                 _isBoldSimulated = false;
             }
             
-            double dx = x - _textCursorX;
-            double dy = baselineY - _textCursorY;
-            _textCursorX = x;
-            _textCursorY = baselineY;
+            bool simulateItalic = font.Metrics.SimulateItalic;
+            if (simulateItalic)
+            {
+                if (_isItalicSimulated)
+                {
+                    double dx = x - _textCursorX;
+                    double dy = baselineY - _textCursorY;
+                    dx -= TrueTypeMetrics.ItalicSkewAngleSinus * dy;
+                    _textCursorX = x;
+                    _textCursorY = baselineY;
 
-            AppendNum(dx);
-            _cmd.Append(' ');
-            AppendNum(dy);
-            _cmd.Append(" Td <");
+                    AppendNum(dx);
+                    _cmd.Append(' ');
+                    AppendNum(dy);
+                    _cmd.Append(" Td <");
+                }
+                else
+                {
+                    _textCursorX = x;
+                    _textCursorY = baselineY;
+                    _isItalicSimulated = true;
+
+                    _cmd.Append("1 0 ");
+                    AppendNum(TrueTypeMetrics.ItalicSkewAngleSinus);
+                    _cmd.Append(" 1 ");
+                    AppendNum(x);
+                    _cmd.Append(' ');
+                    AppendNum(baselineY);
+                    _cmd.Append(" Tm <");
+                }
+            }
+            else
+            {
+                if (_isItalicSimulated)
+                {
+                    _textCursorX = x;
+                    _textCursorY = baselineY;
+                    _isItalicSimulated = false;
+
+                    _cmd.Append("1 0 0 1 ");
+                    AppendNum(x);
+                    _cmd.Append(' ');
+                    AppendNum(baselineY);
+                    _cmd.Append(" Tm <");
+                }
+                else
+                {
+                    double dx = x - _textCursorX;
+                    double dy = baselineY - _textCursorY;
+                    _textCursorX = x;
+                    _textCursorY = baselineY;
+
+                    AppendNum(dx);
+                    _cmd.Append(' ');
+                    AppendNum(dy);
+                    _cmd.Append(" Td <");
+                }
+            }
 
             for (int i = 0; i < text.Length; i++)
             {

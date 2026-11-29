@@ -11,6 +11,7 @@ namespace SharpLayout.NativePdf
         public byte[] Bytes { get; }
         public ParsedTrueTypeFont ParsedTrueTypeFont { get; }
         public bool SimulateBold { get; }
+        public bool SimulateItalic { get; }
         private const int FastLookupSize = 0x0500;
 
         /// <summary>
@@ -19,6 +20,7 @@ namespace SharpLayout.NativePdf
         /// Source: https://github.com/AVPolyakov/PDFsharp/blob/master/src/PdfSharp/Drawing/FontHelper.cs#L104-L109
         /// </summary>
         internal const double BoldEmphasis = 0.02;
+        internal const double ItalicSkewAngleSinus = 0.34202014332566873304409961468226;
         
         public string FontFamily { get; private set; }
         public bool IsBold { get; private set; }
@@ -49,11 +51,12 @@ namespace SharpLayout.NativePdf
         private readonly Dictionary<int, ushort> _fallbackGlyphIds = new Dictionary<int, ushort>();
         private ushort[] _advanceWidths;
 
-        public TrueTypeMetrics(byte[] bytes, bool simulateBold)
+        public TrueTypeMetrics(byte[] bytes, bool simulateBold, bool simulateItalic)
         {
             Bytes = bytes;
             ParsedTrueTypeFont = ParsedTrueTypeFont.ParseFontStructure(bytes);
             SimulateBold = simulateBold;
+            SimulateItalic = simulateItalic;
             ParseFont(bytes);
         }
 

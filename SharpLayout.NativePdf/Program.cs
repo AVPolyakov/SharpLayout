@@ -42,7 +42,7 @@ namespace MeasureComparisonTest
             double fontSize = 10.0;
 
             // 1. Замер через наш новый класс TrueTypeMetrics
-            var metrics = new TrueTypeMetrics(ttfBytes, false);
+            var metrics = new TrueTypeMetrics(ttfBytes, false, false);
             var nativeSize = metrics.MeasureStringWidth(sample, fontSize);
 
             // 2. Замер через ваш текущий форк PDFsharp

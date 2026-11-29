@@ -28,7 +28,7 @@ namespace SharpLayout
                 return metrics;
 
             if (_metricsDictionary.TryGetValue(new FontResolutionKey(familyName, isBold: false, isItalic: false), out var regularMetrics))
-                return new TrueTypeMetrics(regularMetrics.Bytes, simulateBold: isBold);
+                return new TrueTypeMetrics(regularMetrics.Bytes, simulateBold: isBold, simulateItalic: isItalic);
 
             var defaultFamilyInfo = DefaultFontFamilies.Roboto;
             return defaultFamilyInfo.Slot.GetMetrics(defaultFamilyInfo.Name, isBold, isItalic);
@@ -44,7 +44,7 @@ namespace SharpLayout
         public void Install(IHandler<Stream> streamHandler)
         {
             var metrics = streamHandler.Handle(
-                stream => new TrueTypeMetrics(ReadAllBytes(stream), simulateBold: false));
+                stream => new TrueTypeMetrics(ReadAllBytes(stream), simulateBold: false, simulateItalic: false));
             
             var familyName = FamilyInfo(metrics.FontFamily).Name;
             _metricsDictionary.TryAdd(
