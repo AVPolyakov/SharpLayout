@@ -180,7 +180,7 @@ namespace SharpLayout.ImageRendering
             graphics.FillRectangle(GetBrush(brush), (float) x, (float) y, (float) width, (float) height);
         }
 
-        public void DrawLines(XPen pen, XPoint[] points)
+        public void DrawLines(XPen pen, Point[] points)
         {
             graphics.DrawLines(GetPen(pen), points.Select(_ => new PointF((float)_.X, (float)_.Y)).ToArray());
         }

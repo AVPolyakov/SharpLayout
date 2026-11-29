@@ -25,7 +25,7 @@ namespace SharpLayout
             Add(DrawType.Foreground, () => graphics.DrawLine(pen, x1, y1, x2, y2));
         }
 
-        public void DrawLines(XPen pen, XPoint[] points)
+        public void DrawLines(XPen pen, Point[] points)
         {
             Add(DrawType.Foreground, () => graphics.DrawLines(pen, points));
         }

@@ -180,14 +180,14 @@ namespace SharpLayout
             return this;
         }
 
-        private XPoint? location;
-        public XPoint? Location() => location;
-        public Table Location(XPoint? value)
+        private Point? location;
+        public Point? Location() => location;
+        public Table Location(Point? value)
         {
             location = value;
             return this;
         }
         
-        public Table Location(double x, double y) => Location(new XPoint(x, y));
+        public Table Location(double x, double y) => Location(new Point(x, y));
     }
 }

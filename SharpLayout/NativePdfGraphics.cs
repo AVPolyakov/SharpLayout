@@ -82,7 +82,7 @@ public class NativePdfGraphics : IGraphics
         }
     }
 
-    public void DrawLines(XPen pen, XPoint[] points)
+    public void DrawLines(XPen pen, Point[] points)
     {
         var rawPoints = new (double X, double Y)[points.Length];
         for (int i = 0; i < points.Length; i++)

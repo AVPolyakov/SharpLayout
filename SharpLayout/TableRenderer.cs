@@ -666,10 +666,10 @@ namespace SharpLayout
                     var newX1 = x1 - leftBorder.Value;
                     var d = pen.Width / 2;
                     drawer.DrawLines(pen, new[] {
-                        new XPoint(newX1 + d, y1 + d),
-                        new XPoint(newX1 + d, y1),
-                        new XPoint(x2 - d, y1),
-                        new XPoint(x2 - d, y1 + d),
+                        new Point(newX1 + d, y1 + d),
+                        new Point(newX1 + d, y1),
+                        new Point(x2 - d, y1),
+                        new Point(x2 - d, y1 + d),
                     });
                 }
                 else
@@ -677,9 +677,9 @@ namespace SharpLayout
                     var newX1 = x1 - leftBorder.Value;
                     var d = pen.Width / 2;
                     drawer.DrawLines(pen, new[] {
-                        new XPoint(x2, y1),
-                        new XPoint(newX1 + d, y1),
-                        new XPoint(newX1 + d, y1 + d),
+                        new Point(x2, y1),
+                        new Point(newX1 + d, y1),
+                        new Point(newX1 + d, y1 + d),
                     });
                 }
             }
@@ -689,9 +689,9 @@ namespace SharpLayout
                 {
                     var d = pen.Width / 2;
                     drawer.DrawLines(pen, new[] {
-                        new XPoint(x1, y1),
-                        new XPoint(x2 - d, y1),
-                        new XPoint(x2 - d, y1 + d),
+                        new Point(x1, y1),
+                        new Point(x2 - d, y1),
+                        new Point(x2 - d, y1 + d),
                     });
                 }
                 else
@@ -707,15 +707,15 @@ namespace SharpLayout
             var d = pen.Width / 2;
             if (toRight)
                 drawer.DrawLines(pen, new[] {
-                    new XPoint(x1, y1),
-                    new XPoint(x1, y2 - d),
-                    new XPoint(x1 + d, y2 - d),
+                    new Point(x1, y1),
+                    new Point(x1, y2 - d),
+                    new Point(x1 + d, y2 - d),
                 });
             else
                 drawer.DrawLines(pen, new[] {
-                    new XPoint(x1, y1),
-                    new XPoint(x1, y2 - d),
-                    new XPoint(x1 - d, y2 - d),
+                    new Point(x1, y1),
+                    new Point(x1, y2 - d),
+                    new Point(x1 - d, y2 - d),
                 });
         }
 

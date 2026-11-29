@@ -12,6 +12,6 @@ namespace SharpLayout
         void DrawLine(XPen pen, double x1, double y1, double x2, double y2);
         void DrawRectangle(XBrush brush, double x, double y, double width, double height);
         double MeasureStringWidth(string text, Font font);
-        void DrawLines(XPen pen, XPoint[] points);
+        void DrawLines(XPen pen, Point[] points);
     }
 }
