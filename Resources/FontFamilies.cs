@@ -14,6 +14,6 @@ namespace Resources
 
         private static readonly FontSlot slot = new();
         
-        static FontFamilies() => FontResolver.Install(slot, typeof(FontAnchor));
+        static FontFamilies() => slot.Install(typeof(FontAnchor));
     }
 }

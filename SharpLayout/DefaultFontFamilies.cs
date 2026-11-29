@@ -1,9 +1,13 @@
+using SharpLayout.Fonts;
+
 namespace SharpLayout
 {
     public static class DefaultFontFamilies
     {
-        public static readonly FontFamilyInfo Roboto = new FontSlot().FamilyInfo("Roboto");
+        public static FontFamilyInfo Roboto => slot.FamilyInfo("Roboto");
         
-        static DefaultFontFamilies() => FontResolver.Init();
+        private static readonly FontSlot slot = new();
+        
+        static DefaultFontFamilies() => slot.Install(typeof(FontAnchor));
     }
 }

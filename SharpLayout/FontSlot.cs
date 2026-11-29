@@ -1,16 +1,16 @@
+using System;
 using System.Collections.Concurrent;
-using System.Threading;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
 using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
     public class FontSlot
     {
-        private static int _nextId;
         private readonly ConcurrentDictionary<string, FontFamilyInfo> _cache = new();
 
-        public int Identifier { get; } = Interlocked.Increment(ref _nextId);
-        
         public FontFamilyInfo FamilyInfo(string familyName)
         {
             // Fast path (zero allocations, compatible with netstandard2.0)
@@ -19,22 +19,104 @@ namespace SharpLayout
 
             return _cache.GetOrAdd(familyName, name => new FontFamilyInfo(
                 this, 
-                originalName: name, 
-                name: name + Identifier));
+                name: name));
         }
 
         public TrueTypeMetrics GetMetrics(string familyName, bool isBold, bool isItalic)
         {
-            var fontResolverInfo = FontResolver.Instance.ResolveTypeface(familyName, isBold: isBold, isItalic: isItalic);
-            var bytes = FontResolver.Instance.GetFont(fontResolverInfo.FaceName);
-                
-            return new TrueTypeMetrics(bytes, simulateBold: fontResolverInfo.MustSimulateBold);
+            if (_metricsDictionary.TryGetValue(new FontResolutionKey(familyName, isBold, isItalic), out var metrics))
+                return metrics;
+
+            if (_metricsDictionary.TryGetValue(new FontResolutionKey(familyName, isBold: false, isItalic: false), out var regularMetrics))
+                return new TrueTypeMetrics(regularMetrics.Bytes, simulateBold: isBold);
+
+            var defaultFamilyInfo = DefaultFontFamilies.Roboto;
+            return defaultFamilyInfo.Slot.GetMetrics(defaultFamilyInfo.Name, isBold, isItalic);
         }
 
         public byte[] GetBytes(string familyName, bool isBold, bool isItalic)
         {
-            var fontResolverInfo = FontResolver.Instance.ResolveTypeface(familyName, isBold: isBold, isItalic: isItalic);
-            return FontResolver.Instance.GetFont(fontResolverInfo.FaceName);
+            return GetMetrics(familyName, isBold, isItalic).Bytes;
+        }
+
+        private static readonly ConcurrentDictionary<FontResolutionKey, TrueTypeMetrics> _metricsDictionary = new();
+        
+        public void Install(IHandler<Stream> streamHandler)
+        {
+            var metrics = streamHandler.Handle(
+                stream => new TrueTypeMetrics(ReadAllBytes(stream), simulateBold: false));
+            
+            var familyName = FamilyInfo(metrics.FontFamily).Name;
+            _metricsDictionary.TryAdd(
+                new FontResolutionKey(familyName, metrics.IsBold, metrics.IsItalic),
+                metrics);
+        }
+
+        public void Install(Type anchorType)
+        {
+            foreach (var resourceName in anchorType.Assembly.GetManifestResourceNames())
+                if (resourceName.StartsWith(anchorType.Namespace))
+                    Install(resourceName, anchorType.Assembly);
+        }
+
+        public void Install(string resourceName, Assembly assembly)
+        {
+            Install(new StreamHandler(resourceName, assembly));
+        }
+
+        private class StreamHandler: IHandler<Stream>
+        {
+            private readonly string resourceName;
+            private readonly Assembly assembly;
+
+            public StreamHandler(string resourceName, Assembly assembly)
+            {
+                this.resourceName = resourceName;
+                this.assembly = assembly;
+            }
+
+            public TResult Handle<TResult>(Func<Stream, TResult> func)
+            {
+                using (var resourceStream = assembly.GetManifestResourceStream(resourceName))
+                {
+                    var extension = Path.GetExtension(resourceName);
+                    if (".gz".Equals(extension, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        using (var gZipStream = new GZipStream(resourceStream, CompressionMode.Decompress))
+                        using (var memoryStream = new MemoryStream())
+                        {
+                            gZipStream.CopyTo(memoryStream);
+                            memoryStream.Position = 0;
+                            return func(memoryStream);
+                        }
+                    }
+                    else
+                    {
+                        return func(resourceStream);
+                    }
+                }
+            }
+        }
+        
+        internal static byte[] ReadAllBytes(Stream stream)
+        {
+            if (stream.CanSeek)
+            {
+                var bytes = new byte[stream.Length - stream.Position];
+                int totalRead = 0;
+                while (totalRead < bytes.Length)
+                {
+                    int read = stream.Read(bytes, totalRead, bytes.Length - totalRead);
+                    if (read == 0)
+                        throw new EndOfStreamException();
+                    totalRead += read;
+                }
+                return bytes;
+            }
+
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
+            return ms.ToArray();
         }
     }
 }

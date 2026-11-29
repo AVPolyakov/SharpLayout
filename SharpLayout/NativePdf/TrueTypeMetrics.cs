@@ -8,6 +8,7 @@ namespace SharpLayout.NativePdf
 {
     public class TrueTypeMetrics
     {
+        public byte[] Bytes { get; }
         public ParsedTrueTypeFont ParsedTrueTypeFont { get; }
         public bool SimulateBold { get; }
         private const int FastLookupSize = 0x0500;
@@ -48,11 +49,12 @@ namespace SharpLayout.NativePdf
         private readonly Dictionary<int, ushort> _fallbackGlyphIds = new Dictionary<int, ushort>();
         private ushort[] _advanceWidths;
 
-        public TrueTypeMetrics(byte[] ttfBytes, bool simulateBold)
+        public TrueTypeMetrics(byte[] bytes, bool simulateBold)
         {
-            ParsedTrueTypeFont = ParsedTrueTypeFont.ParseFontStructure(ttfBytes);
+            Bytes = bytes;
+            ParsedTrueTypeFont = ParsedTrueTypeFont.ParseFontStructure(bytes);
             SimulateBold = simulateBold;
-            ParseFont(ttfBytes);
+            ParseFont(bytes);
         }
 
         public double MeasureStringWidth(string text, double fontSize)

@@ -1413,7 +1413,7 @@ Other header", Styles.TimesNewRoman10));
             foreach (var propertyInfo in type.GetProperties(BindingFlags.Static | BindingFlags.Public))
             {
                 var fontFamilyInfo = (FontFamilyInfo) propertyInfo.GetValue(null);
-                var text = fontFamilyInfo.OriginalName;
+                var text = fontFamilyInfo.Name;
                 var size = 12;
                 section.Add(new Paragraph()
                     .Add($"***{text}***", new Font(DefaultFontFamilies.Roboto, size, XFontStyle.Regular)));
