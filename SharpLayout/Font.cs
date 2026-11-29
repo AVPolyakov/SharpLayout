@@ -31,8 +31,8 @@ namespace SharpLayout
         internal TrueTypeMetrics Metrics;
 
         public FontFamilyInfo FamilyInfo { get; }
-        
-        public XFont XFont { get; }
+
+        private XFont XFont { get; }
 
         public double GetHeight() => XFont.GetHeight();
 
