@@ -80,9 +80,8 @@ namespace SharpLayout.ImageRendering
                 isBold: font.Style.HasFlag(XFontStyle.Bold), isItalic: font.Style.HasFlag(XFontStyle.Italic));
             if (!fontFamilies.ContainsKey(fontResolutionKey))
             {
-                var fontResolverInfo = GlobalFontSettings.FontResolver.ResolveTypeface(font.FamilyInfo.Name,
+                var bytes = font.FamilyInfo.Slot.GetBytes(font.FamilyInfo.Name,
                     isBold: font.Style.HasFlag(XFontStyle.Bold), isItalic: font.Style.HasFlag(XFontStyle.Italic));
-                var bytes = GlobalFontSettings.FontResolver.GetFont(fontResolverInfo.FaceName);
 
                 var fontCollection = new PrivateFontCollection();
 

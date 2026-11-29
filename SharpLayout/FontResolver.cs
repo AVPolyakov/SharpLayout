@@ -9,10 +9,10 @@ using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
-    public class FontResolver : IFontResolver
+    public class FontResolver
     {
-        static FontResolver() => GlobalFontSettings.FontResolver = new FontResolver();
-
+        public static FontResolver Instance { get; } = new();
+        
         private FontResolver()
         {
         }

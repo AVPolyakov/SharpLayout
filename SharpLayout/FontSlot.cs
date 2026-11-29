@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Threading;
+using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
@@ -20,6 +21,20 @@ namespace SharpLayout
                 this, 
                 originalName: name, 
                 name: name + Identifier));
+        }
+
+        public TrueTypeMetrics GetMetrics(string familyName, bool isBold, bool isItalic)
+        {
+            var fontResolverInfo = FontResolver.Instance.ResolveTypeface(familyName, isBold: isBold, isItalic: isItalic);
+            var bytes = FontResolver.Instance.GetFont(fontResolverInfo.FaceName);
+                
+            return new TrueTypeMetrics(bytes, simulateBold: fontResolverInfo.MustSimulateBold);
+        }
+
+        public byte[] GetBytes(string familyName, bool isBold, bool isItalic)
+        {
+            var fontResolverInfo = FontResolver.Instance.ResolveTypeface(familyName, isBold: isBold, isItalic: isItalic);
+            return FontResolver.Instance.GetFont(fontResolverInfo.FaceName);
         }
     }
 }

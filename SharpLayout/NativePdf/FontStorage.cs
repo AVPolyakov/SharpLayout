@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using PdfSharp.Drawing;
-using PdfSharp.Fonts;
 
 namespace SharpLayout.NativePdf;
 
@@ -15,13 +14,9 @@ internal static class FontStorage
 
         return _trueTypeMetricsDictionary.GetOrAdd(
             key,
-            _ =>
-            {
-                var fontResolverInfo = GlobalFontSettings.FontResolver.ResolveTypeface(font.FamilyInfo.Name,
-                    isBold: font.Style.HasFlag(XFontStyle.Bold), isItalic: font.Style.HasFlag(XFontStyle.Italic));
-                var bytes = GlobalFontSettings.FontResolver.GetFont(fontResolverInfo.FaceName);
-                
-                return new TrueTypeMetrics(bytes, simulateBold: fontResolverInfo.MustSimulateBold);
-            });
+            _ => font.FamilyInfo.Slot.GetMetrics(
+                font.FamilyInfo.Name,
+                isBold: font.Style.HasFlag(XFontStyle.Bold), 
+                isItalic: font.Style.HasFlag(XFontStyle.Italic)));
     }
 }
