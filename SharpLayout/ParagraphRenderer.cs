@@ -183,8 +183,9 @@ namespace SharpLayout
                         if (alignment == HorizontalAlign.Justify && span.Font(table).Underline)
                             if (span.CalculateBrush(document, table) is XSolidBrush solidBrush)
                             {
-                                var d = font.GetHeight() * (font.Metrics.CellDescent)
-                                        / font.Metrics.LineSpacing;
+                                var metrics = font.Metrics;
+                                var d = metrics.GetHeight(font.Size) * (metrics.CellDescent)
+                                        / metrics.LineSpacing;
                                 double yMultiplier;
                                 double widthMultiplier;
                                 if (font.Bold)

@@ -61,8 +61,9 @@ namespace SharpLayout.ImageRendering
 
         public void DrawString(string s, Font font, XBrush brush, double x, double y)
         {
-            var lineSpace = font.Metrics.GetHeight(font.Size);
-            var cyAscent = lineSpace * font.Metrics.CellAscent / font.Metrics.LineSpacing;
+            var metrics = font.Metrics;
+            var lineSpace = metrics.GetHeight(font.Size);
+            var cyAscent = lineSpace * metrics.CellAscent / metrics.LineSpacing;
             graphics.DrawString(GetDrawingString(s),
                 GetGdiFont(font),
                 GetBrush(brush),

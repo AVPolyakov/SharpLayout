@@ -1320,8 +1320,9 @@ namespace SharpLayout
                 if (column.Index == 0)
                 {
                     var text = $"r{row + 1}";
-                    var lineSpace = font.GetHeight();
-                    var rnHeight = lineSpace * font.Metrics.CellAscent / font.Metrics.LineSpacing;
+                    var metrics = font.Metrics;
+                    var lineSpace = metrics.GetHeight(font.Size);
+                    var rnHeight = lineSpace * metrics.CellAscent / metrics.LineSpacing;
                     var rnX = x - xGraphics.MeasureStringWidth(text, font);
                     drawer.DrawString(text, font, redBrush, rnX, y + rnHeight);
                     if (row == 0)

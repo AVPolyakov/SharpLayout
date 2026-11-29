@@ -28,13 +28,13 @@ namespace SharpLayout
             Metrics = FontStorage.GetMetrics(this);
         }
 
-        internal TrueTypeMetrics Metrics;
+        internal TrueTypeMetrics Metrics { get; }
 
         public FontFamilyInfo FamilyInfo { get; }
 
         private XFont XFont { get; }
 
-        public double GetHeight() => XFont.GetHeight();
+        public double GetHeight() => Metrics.GetHeight(Size);
 
         public bool Underline => XFont.Underline;
         
