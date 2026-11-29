@@ -1,4 +1,3 @@
-using PdfSharp.Drawing;
 using SharpLayout.NativePdf;
 
 namespace SharpLayout

@@ -1,5 +1,4 @@
-﻿using PdfSharp;
-using SharpLayout;
+﻿using SharpLayout;
 using static SharpLayout.Direction;
 using static Examples.Styles;
 using static SharpLayout.Util;
