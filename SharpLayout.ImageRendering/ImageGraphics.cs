@@ -95,7 +95,7 @@ namespace SharpLayout.ImageRendering
             }
 
             var gdiFont = new System.Drawing.Font(
-                fontFamilies[fontResolutionKey], (float) font.Size, (FontStyle) font.Style, GraphicsUnit.World);
+                fontFamilies[fontResolutionKey], (float) font.Size, (System.Drawing.FontStyle) font.Style, GraphicsUnit.World);
             gdiFontCache.TryAdd(key, gdiFont);
             return gdiFont;
         }

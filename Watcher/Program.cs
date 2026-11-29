@@ -26,7 +26,7 @@ namespace Watcher
             var settings = new PageSettings();
             settings.LeftMargin = settings.TopMargin = settings.RightMargin = settings.BottomMargin = Util.Cm(0.5);
             document.Add(new Section(settings).Add(new Paragraph()
-                .Add("Starting...", new Font(Consolas, 9.5, XFontStyle.Regular))));
+                .Add("Starting...", new Font(Consolas, 9.5, FontStyle.Regular))));
             document.SavePng(0, fullOutputPath, 120);
             
             fullOutputPath.StartLiveViewer(true);

@@ -7,9 +7,9 @@ namespace SharpLayout
     {
         public string Name { get; }
         public double Size { get; }
-        public XFontStyle Style { get; }
+        public FontStyle Style { get; }
 
-        public FontKey(string name, double size, XFontStyle style)
+        public FontKey(string name, double size, FontStyle style)
         {
             Name = name;
             Size = size;

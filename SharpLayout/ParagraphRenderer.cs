@@ -131,10 +131,10 @@ namespace SharpLayout
                         if (alignment == HorizontalAlign.Justify && span.Font(table).Underline)
                         {
                             font = new Font(span.Font(table).FamilyInfo, span.Font(table).Size, new[] {
-                                XFontStyle.Regular,
-                                XFontStyle.Bold,
-                                XFontStyle.Italic,
-                                XFontStyle.Strikeout,
+                                FontStyle.Regular,
+                                FontStyle.Bold,
+                                FontStyle.Italic,
+                                FontStyle.Strikeout,
                             }.Where(_ => span.Font(table).Style.HasFlag(_)).Aggregate((style1, style2) => style1 | style2));
                         }
                         else

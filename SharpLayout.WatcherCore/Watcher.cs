@@ -505,7 +505,7 @@ namespace SharpLayout.WatcherCore
             var settings = new PageSettings();
             settings.LeftMargin = settings.TopMargin = settings.RightMargin = settings.BottomMargin = Util.Cm(0.5);
             document.Add(new Section(settings).Add(new Paragraph()
-                .Add(text, new Font(DefaultFontFamilies.Roboto, 9.5, XFontStyle.Regular))));
+                .Add(text, new Font(DefaultFontFamilies.Roboto, 9.5, FontStyle.Regular))));
             document.SavePng(0, GetOutputPath(context), 120, watcherSettings, context);
         }
 

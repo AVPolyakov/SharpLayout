@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using Examples;
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
-using PdfSharp.Pdf;
 using QRCoder;
 using Resources;
 using SharpLayout;
@@ -419,11 +418,11 @@ Other header"));
             var section = document.Add(new Section(new PageSettings {
                 TopMargin = Cm(0.7)
             }));
-            var footnoteFont = new Font(TimesNewRoman, 10, XFontStyle.Regular);
+            var footnoteFont = new Font(TimesNewRoman, 10, FontStyle.Regular);
             section.AddFootnoteSeparator(FootnoteSeparator());
             {
                 var table = section.AddTable()
-                    .Font(new Font(TimesNewRoman, 12, XFontStyle.Regular));
+                    .Font(new Font(TimesNewRoman, 12, FontStyle.Regular));
                 var c1 = table.AddColumn(Px(500));
                 for (var i = 0; i < 3; i++)
                     table.AddRow()[c1].Add(new Paragraph().Margin(Left | Right, Px(5))
@@ -466,8 +465,8 @@ Other header"));
             var section = document.Add(new Section(new PageSettings {
                 TopMargin = Cm(0.7)
             }));
-            var footnoteFont = new Font(TimesNewRoman, 10, XFontStyle.Regular);
-            var font = new Font(TimesNewRoman, 12, XFontStyle.Regular);
+            var footnoteFont = new Font(TimesNewRoman, 10, FontStyle.Regular);
+            var font = new Font(TimesNewRoman, 12, FontStyle.Regular);
             section.AddFootnoteSeparator(FootnoteSeparator());
             for (var i = 0; i < 54; i++)
                 section.Add(new Paragraph()
@@ -506,7 +505,7 @@ Other header"));
 		    var table = section.AddTable();
 		    var c1 = table.AddColumn(Px(200));
 		    var r1 = table.AddRow();
-		    r1[c1].Add(new Paragraph().Add("Test", new Font(TimesNewRoman, 10, XFontStyle.Underline)));
+		    r1[c1].Add(new Paragraph().Add("Test", new Font(TimesNewRoman, 10, FontStyle.Underline)));
 		    Assert(nameof(UnderlineText), document);
 		}
 
@@ -574,7 +573,7 @@ qwe3
         {
             var document = new Document();
             var section = document.Add(new Section(new PageSettings()));
-            var timesNewRoma = new Font(TimesNewRoman, 9, XFontStyle.Underline);
+            var timesNewRoma = new Font(TimesNewRoman, 9, FontStyle.Underline);
             section.Add(new Paragraph().Add("    one     ", timesNewRoma).Add("\u200B", timesNewRoma));
             Assert(nameof(UnderlinedSpace), document);
         }
@@ -584,9 +583,9 @@ qwe3
         {
             var document = new Document();
             var section = document.Add(new Section(new PageSettings()));
-            var timesNewRoma = new Font(TimesNewRoman, 9, XFontStyle.Regular);
-            var wingdings = new Font(Wingdings, 11, XFontStyle.Bold);
-            var wingdings2 = new Font(Wingdings2, 11, XFontStyle.Bold);
+            var timesNewRoma = new Font(TimesNewRoman, 9, FontStyle.Regular);
+            var wingdings = new Font(Wingdings, 11, FontStyle.Bold);
+            var wingdings2 = new Font(Wingdings2, 11, FontStyle.Bold);
             section.Add(new Paragraph().Add("\u00A3", wingdings2)
                     .Add(@" Одна тысяча
 одна тысяча", timesNewRoma))
@@ -605,7 +604,7 @@ qwe3
             var document = new Document();
             var section = document.Add(new Section(new PageSettings()));
             {
-                var table = section.AddTable().Font(new Font(TimesNewRoman, 20, XFontStyle.Regular));
+                var table = section.AddTable().Font(new Font(TimesNewRoman, 20, FontStyle.Regular));
                 var c1 = table.AddColumn(section.PageSettings.PageWidthWithoutMargins);
                 var r1 = table.AddRow();
                 r1[c1].Add(new Paragraph()
@@ -619,7 +618,7 @@ qwe3
             {
                 var table = section.AddTable()
                     .Border(BorderWidth)
-                    .Font(new Font(TimesNewRoman, 12, XFontStyle.Regular));
+                    .Font(new Font(TimesNewRoman, 12, FontStyle.Regular));
                 table.AddColumn(Px(300));
                 var c2 = table.AddColumn(Px(500));
                 var r1 = table.AddRow();
@@ -627,7 +626,7 @@ qwe3
                     .Add("Some text").Add(new Span("1").InlineVerticalAlign(Super)));
             }
             {
-                var table = section.AddTable().Font(new Font(TimesNewRoman, 12, XFontStyle.Regular));
+                var table = section.AddTable().Font(new Font(TimesNewRoman, 12, FontStyle.Regular));
                 var c1 = table.AddColumn(section.PageSettings.PageWidthWithoutMargins);
                 var r1 = table.AddRow();
                 r1[c1].Add(new Paragraph()
@@ -645,7 +644,7 @@ qwe3
             const string note2 = "2";
             const string note3 = "3";
             {
-                var font = new Font(TimesNewRoman, 12, XFontStyle.Regular);
+                var font = new Font(TimesNewRoman, 12, FontStyle.Regular);
                 section.Add(new Paragraph().Alignment(HorizontalAlign.Justify).Margin(Bottom, Px(30))
                     .Add("Choose composition first when creating new classes from existing classes. " +
                         "Only if inheritance", font)
@@ -657,7 +656,7 @@ qwe3
                     .Add(".", font));
             }
             {
-                var font = new Font(TimesNewRoman, 10, XFontStyle.Regular);
+                var font = new Font(TimesNewRoman, 10, FontStyle.Regular);
                 section.Add(new Paragraph()
                     .Add(new Span(note1, font).InlineVerticalAlign(Super))
                     .Add(" Text of first footnote", font));
@@ -918,7 +917,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             {
                 var table = section.AddTable();
                 var c1 = table.AddColumn(Px(651));
@@ -972,7 +971,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             {
                 var table = section.AddTable();
                 var c1 = table.AddColumn(Px(651));
@@ -1019,7 +1018,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             var table = section.AddTable();
             var c1 = table.AddColumn(Px(651));
             var c2 = table.AddColumn(Px(400));
@@ -1085,7 +1084,7 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
-                .Add(new Span("know something", new Font(TimesNewRoman, 18, XFontStyle.BoldItalic))
+                .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
                     .Brush(XBrushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
@@ -1116,14 +1115,14 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Justify).TextIndent(Cm(1))
                 .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
                 .Add(new Span("interfaces", TimesNewRoman10Bold))
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
-                .Add(new Span("know something", new Font(TimesNewRoman, 18, XFontStyle.BoldItalic))
+                .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
                     .Brush(XBrushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
@@ -1138,7 +1137,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Center).TextIndent(Cm(1))
                 .Add("Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
@@ -1146,7 +1145,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Right).TextIndent(Cm(1))
                 .Add("Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
@@ -1154,7 +1153,7 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             Assert(nameof(TextIndent), document);
         }
 
@@ -1178,14 +1177,14 @@ Other header", Styles.TimesNewRoman10));
                     "Choose composition first when creating new classes from existing classes. Only if " +
                     "inheritance is required by your design should it be used. If you use inheritance where " +
                     "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 12, XFontStyle.Regular)));
+                    new Font(TimesNewRoman, 12, FontStyle.Regular)));
             section.Add(new Paragraph().Alignment(HorizontalAlign.Justify)
                 .Add(new Span("Choose ", Styles.TimesNewRoman10).BackgroundColor(XColors.LightGray))
                 .Add(new Span("interfaces", TimesNewRoman10Bold))
                 .Add(new Span(" over ", Styles.TimesNewRoman10))
                 .Add(new Span("abstract", TimesNewRoman10Bold))
                 .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
-                .Add(new Span("know something", new Font(TimesNewRoman, 18, XFontStyle.BoldItalic))
+                .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
                     .Brush(XBrushes.Red))
                 .Add(new Span(" is going to be a baseclass, your first choice should be to make it an", Styles.TimesNewRoman10))
                 .Add(new Span(" interface", TimesNewRoman10Bold))
@@ -1210,22 +1209,22 @@ Other header", Styles.TimesNewRoman10));
                 .Add(new Span("Choose composition first when creating new classes from existing classes. Only if " +
 		            "inheritance is required by your design should it be used. If you use inheritance where " +
 		            "composition will work, your designs will become needlessly complicated. ",
-                    new Font(TimesNewRoman, 10, XFontStyle.Underline))));
+                    new Font(TimesNewRoman, 10, FontStyle.Underline))));
 	        section.Add(new Paragraph().Alignment(HorizontalAlign.Justify)
 		        .Add(new Span("Choose composition first when creating new classes from existing classes. Only if " +
 			        "inheritance is required by your design should it be used. If you use inheritance where " +
 			        "composition will work, your designs will become needlessly complicated. ",
-			        new Font(TimesNewRoman, 20, XFontStyle.Underline))));
+			        new Font(TimesNewRoman, 20, FontStyle.Underline))));
 	        section.Add(new Paragraph().Alignment(HorizontalAlign.Justify)
 		        .Add(new Span("Choose composition first when creating new classes from existing classes. Only if " +
 			        "inheritance is required by your design should it be used. If you use inheritance where " +
 			        "composition will work, your designs will become needlessly complicated. ",
-			        new Font(TimesNewRoman, 10, XFontStyle.Underline | XFontStyle.Bold))));
+			        new Font(TimesNewRoman, 10, FontStyle.Underline | FontStyle.Bold))));
 	        section.Add(new Paragraph().Alignment(HorizontalAlign.Justify)
 		        .Add(new Span("Choose composition first when creating new classes from existing classes. Only if " +
 			        "inheritance is required by your design should it be used. If you use inheritance where " +
 			        "composition will work, your designs will become needlessly complicated. ",
-			        new Font(TimesNewRoman, 20, XFontStyle.Underline | XFontStyle.Bold))));
+			        new Font(TimesNewRoman, 20, FontStyle.Underline | FontStyle.Bold))));
             Assert(nameof(HorizontalAlign_Justify_Underline), document);
         }
 
@@ -1416,17 +1415,17 @@ Other header", Styles.TimesNewRoman10));
                 var text = fontFamilyInfo.Name;
                 var size = 12;
                 section.Add(new Paragraph()
-                    .Add($"***{text}***", new Font(DefaultFontFamilies.Roboto, size, XFontStyle.Regular)));
+                    .Add($"***{text}***", new Font(DefaultFontFamilies.Roboto, size, FontStyle.Regular)));
                 section.Add(new Paragraph()
-                    .Add(text, new Font(fontFamilyInfo, size, XFontStyle.Regular)));
+                    .Add(text, new Font(fontFamilyInfo, size, FontStyle.Regular)));
                 section.Add(new Paragraph()
-                    .Add(text, new Font(fontFamilyInfo, size, XFontStyle.Bold)));
+                    .Add(text, new Font(fontFamilyInfo, size, FontStyle.Bold)));
                 section.Add(new Paragraph()
-                    .Add(text, new Font(fontFamilyInfo, size, XFontStyle.Italic)));
+                    .Add(text, new Font(fontFamilyInfo, size, FontStyle.Italic)));
                 section.Add(new Paragraph()
-                    .Add(text, new Font(fontFamilyInfo, size, XFontStyle.BoldItalic)));
+                    .Add(text, new Font(fontFamilyInfo, size, FontStyle.BoldItalic)));
                 section.Add(new Paragraph()
-                    .Add("", new Font(DefaultFontFamilies.Roboto, size, XFontStyle.Regular)));
+                    .Add("", new Font(DefaultFontFamilies.Roboto, size, FontStyle.Regular)));
             }
             Xunit.Assert.NotNull(document.CreatePdf());
         }
@@ -1929,9 +1928,9 @@ Other header", Styles.TimesNewRoman10));
                     cell.Add(TimesNewRoman10(@"a
 
 aaaaaaaaa ")
-                        .Add(new Span("0123", new Font(Arial, 12, XFontStyle.Bold)))
+                        .Add(new Span("0123", new Font(Arial, 12, FontStyle.Bold)))
                         .Add(new Span("у", Styles.TimesNewRoman10))
-                        .Add(new Span("567", new Font(Arial, 12, XFontStyle.Bold)))
+                        .Add(new Span("567", new Font(Arial, 12, FontStyle.Bold)))
                         .Add(new Span("ЙЙЙ", Styles.TimesNewRoman10)));
                 }
                 {
@@ -2051,7 +2050,7 @@ aaaaaaaaa ")
                     .Add(new Span(" over ", Styles.TimesNewRoman10))
                     .Add(new Span("abstract", TimesNewRoman10Bold))
                     .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
-                    .Add(new Span("know something", new Font(TimesNewRoman, 18, XFontStyle.BoldItalic)))
+                    .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic)))
                     .Add(new Span(" is going to be a baseclass, your first choice should be to make it an ",
                         Styles.TimesNewRoman10))
                     .Add(new Span("interface", TimesNewRoman10Bold))
@@ -2068,7 +2067,7 @@ aaaaaaaaa ")
                     .Add(new Span(" over ", Styles.TimesNewRoman10))
                     .Add(new Span("abstract", TimesNewRoman10Bold))
                     .Add(new Span(" classes. If you ", Styles.TimesNewRoman10))
-                    .Add(new Span("know something", new Font(TimesNewRoman, 18, XFontStyle.BoldItalic))
+                    .Add(new Span("know something", new Font(TimesNewRoman, 18, FontStyle.BoldItalic))
                         .Brush(XBrushes.Red))
                     .Add(new Span(" is going to be a baseclass, your first choice should be to make it an ",
                         Styles.TimesNewRoman10))

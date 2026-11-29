@@ -1,6 +1,4 @@
 using System;
-using PdfSharp.Drawing;
-using PdfSharp.Pdf;
 using SharpLayout;
 using static Resources.FontFamilies;
 using static SharpLayout.Direction;
@@ -10,26 +8,26 @@ namespace Examples
 {
     public static class Styles
     {
-        public static Font TimesNewRoman10_5 => new Font(TimesNewRoman, 10.5, XFontStyle.Regular);
-        public static Font TimesNewRoman60Bold => new Font(TimesNewRoman, 60, XFontStyle.Bold);
+        public static Font TimesNewRoman10_5 => new Font(TimesNewRoman, 10.5, FontStyle.Regular);
+        public static Font TimesNewRoman60Bold => new Font(TimesNewRoman, 60, FontStyle.Bold);
 
-        public static Font TimesNewRoman7_5 => new Font(TimesNewRoman, 7.5, XFontStyle.Regular);
-        public static Font TimesNewRoman8 => new Font(TimesNewRoman, 8, XFontStyle.Regular);
-        public static Font TimesNewRoman9 => new Font(TimesNewRoman, 9, XFontStyle.Regular);
-        public static Font TimesNewRoman9_5 => new Font(TimesNewRoman, 9.5, XFontStyle.Regular);
-        public static Font TimesNewRoman10 => new Font(TimesNewRoman, 10, XFontStyle.Regular);
-        public static Font TimesNewRoman10Bold => new Font(TimesNewRoman, 10, XFontStyle.Bold);
-        public static Font TimesNewRoman10_5Bold => new Font(TimesNewRoman, 10.5, XFontStyle.Bold);
-        public static Font TimesNewRoman11 => new Font(TimesNewRoman, 11, XFontStyle.Regular);
-        public static Font TimesNewRoman11_5 => new Font(TimesNewRoman, 11.5, XFontStyle.Regular);
-        public static Font TimesNewRoman11_5Bold => new Font(TimesNewRoman, 11.5, XFontStyle.Bold);
-        public static Font TimesNewRoman12 => new Font(TimesNewRoman, 12, XFontStyle.Regular);
-        public static Font TimesNewRoman14 => new Font(TimesNewRoman, 14, XFontStyle.Regular);
-        public static Font Courier15 => new Font(CourierNew, 15, XFontStyle.Regular);
-        public static Font TimesNewRoman12Bold => new Font(TimesNewRoman, 12, XFontStyle.Bold);
-        public static Font TimesNewRoman13Bold => new Font(TimesNewRoman, 13, XFontStyle.Bold);
+        public static Font TimesNewRoman7_5 => new Font(TimesNewRoman, 7.5, FontStyle.Regular);
+        public static Font TimesNewRoman8 => new Font(TimesNewRoman, 8, FontStyle.Regular);
+        public static Font TimesNewRoman9 => new Font(TimesNewRoman, 9, FontStyle.Regular);
+        public static Font TimesNewRoman9_5 => new Font(TimesNewRoman, 9.5, FontStyle.Regular);
+        public static Font TimesNewRoman10 => new Font(TimesNewRoman, 10, FontStyle.Regular);
+        public static Font TimesNewRoman10Bold => new Font(TimesNewRoman, 10, FontStyle.Bold);
+        public static Font TimesNewRoman10_5Bold => new Font(TimesNewRoman, 10.5, FontStyle.Bold);
+        public static Font TimesNewRoman11 => new Font(TimesNewRoman, 11, FontStyle.Regular);
+        public static Font TimesNewRoman11_5 => new Font(TimesNewRoman, 11.5, FontStyle.Regular);
+        public static Font TimesNewRoman11_5Bold => new Font(TimesNewRoman, 11.5, FontStyle.Bold);
+        public static Font TimesNewRoman12 => new Font(TimesNewRoman, 12, FontStyle.Regular);
+        public static Font TimesNewRoman14 => new Font(TimesNewRoman, 14, FontStyle.Regular);
+        public static Font Courier15 => new Font(CourierNew, 15, FontStyle.Regular);
+        public static Font TimesNewRoman12Bold => new Font(TimesNewRoman, 12, FontStyle.Bold);
+        public static Font TimesNewRoman13Bold => new Font(TimesNewRoman, 13, FontStyle.Bold);
         
-        public static Font Arial9 => new Font(Arial, 9, XFontStyle.Regular);
+        public static Font Arial9 => new Font(Arial, 9, FontStyle.Regular);
 
         public const double BorderWidth = 0.5D;
 

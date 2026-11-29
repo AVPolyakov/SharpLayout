@@ -93,7 +93,7 @@ namespace SharpLayout
 
         internal Font FontWithoutInlineVerticalAlign(Option<Table> table) => FontOrNone(table).Match(
 	        _ => _,
-	        () => new Font(DefaultFontFamilies.Roboto, 10, XFontStyle.Regular));
+	        () => new Font(DefaultFontFamilies.Roboto, 10, FontStyle.Regular));
 
 
         private InlineVerticalAlign inlineVerticalAlign;

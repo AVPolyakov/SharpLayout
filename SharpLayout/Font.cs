@@ -5,15 +5,15 @@ namespace SharpLayout
 {
     public class Font
     {
-        public Font(FontFamilyInfo familyInfo, double size, XFontStyle style)
+        public Font(FontFamilyInfo familyInfo, double size, FontStyle style)
         {
             FamilyInfo = familyInfo;
             Size = size;
             Style = style;
             Metrics = familyInfo.Slot.GetMetrics(
                 familyInfo.Name,
-                isBold: style.HasFlag(XFontStyle.Bold),
-                isItalic: style.HasFlag(XFontStyle.Italic));
+                isBold: style.HasFlag(FontStyle.Bold),
+                isItalic: style.HasFlag(FontStyle.Italic));
         }
 
         internal TrueTypeMetrics Metrics { get; }
@@ -22,17 +22,17 @@ namespace SharpLayout
 
         public double GetHeight() => Metrics.GetHeight(Size);
 
-        public bool Underline => Style.HasFlag(XFontStyle.Underline);
+        public bool Underline => Style.HasFlag(FontStyle.Underline);
         
-        public bool Strikeout => Style.HasFlag(XFontStyle.Strikeout);
+        public bool Strikeout => Style.HasFlag(FontStyle.Strikeout);
 
         public double Size { get; }
         
-        public XFontStyle Style { get; }
+        public FontStyle Style { get; }
         
-        public bool Bold => Style.HasFlag(XFontStyle.Bold);
+        public bool Bold => Style.HasFlag(FontStyle.Bold);
         
-        public bool Italic => Style.HasFlag(XFontStyle.Italic);
+        public bool Italic => Style.HasFlag(FontStyle.Italic);
 
         public string Name => FamilyInfo.Name;
     }
