@@ -77,11 +77,11 @@ namespace SharpLayout.ImageRendering
                 return value;
 
             var fontResolutionKey = new FontResolutionKey(font.FamilyInfo.Name,
-                isBold: font.Style.HasFlag(XFontStyle.Bold), isItalic: font.Style.HasFlag(XFontStyle.Italic));
+                isBold: font.Style.HasFlag(FontStyle.Bold), isItalic: font.Style.HasFlag(FontStyle.Italic));
             if (!fontFamilies.ContainsKey(fontResolutionKey))
             {
                 var bytes = font.FamilyInfo.Slot.GetBytes(font.FamilyInfo.Name,
-                    isBold: font.Style.HasFlag(XFontStyle.Bold), isItalic: font.Style.HasFlag(XFontStyle.Italic));
+                    isBold: font.Style.HasFlag(FontStyle.Bold), isItalic: font.Style.HasFlag(FontStyle.Italic));
 
                 var fontCollection = new PrivateFontCollection();
 

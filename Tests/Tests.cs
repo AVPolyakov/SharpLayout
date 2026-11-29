@@ -1453,75 +1453,68 @@ Other header", Styles.TimesNewRoman10));
         private static void MultipleFonts(FontFamilyInfo familyInfo)
         {
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, true, false);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, true, false);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, false, true);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, false, true);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, true, true);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, true, true);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, false, false);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, false, false);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
         }
         
         private static void SingleFont(FontFamilyInfo familyInfo)
         {
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, true, false);
-                Xunit.Assert.True(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, true, false);
+                Xunit.Assert.True(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, false, true);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.True(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, false, true);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.True(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, true, true);
-                Xunit.Assert.True(info.MustSimulateBold);
-                Xunit.Assert.True(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, true, true);
+                Xunit.Assert.True(info.SimulateBold);
+                Xunit.Assert.True(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
             {
-                var info = GlobalFontSettings.FontResolver.ResolveTypeface(familyInfo.Name, false, false);
-                Xunit.Assert.False(info.MustSimulateBold);
-                Xunit.Assert.False(info.MustSimulateItalic);
-                Xunit.Assert.NotEmpty(GlobalFontSettings.FontResolver.GetFont(info.FaceName));
-                Xunit.Assert.NotEqual(DefaultFaceName, info.FaceName);
+                var info = familyInfo.Slot.GetMetrics(familyInfo.Name, false, false);
+                Xunit.Assert.False(info.SimulateBold);
+                Xunit.Assert.False(info.SimulateItalic);
+                Xunit.Assert.NotEmpty(info.Bytes);
+                Xunit.Assert.NotEqual(DefaultFamilyName, familyInfo.Name);
             }
         }
         
-        private static string DefaultFaceName
-        {
-            get
-            {
-                var fontFamilyInfo = DefaultFontFamilies.Roboto;
-                return GlobalFontSettings.FontResolver.ResolveTypeface(fontFamilyInfo.Name, false, false).FaceName;
-            }
-        }
+        private static string DefaultFamilyName => DefaultFontFamilies.Roboto.Name;
 
         public static Table Table(PageSettings pageSettings)
         {
