@@ -17,7 +17,7 @@ namespace SharpLayout
         {
             var lines = GetTextOrEmpty(document, mode, table).SplitToLines();
             var currentFont = span.Font(table);
-            var trueTypeMetrics = FontStorage.GetMetrics(currentFont);
+            var trueTypeMetrics = currentFont.Metrics;
             if (lines.Length == 0)
                 return new ISoftLinePart[] {
                     new SoftLinePart(span, GetTextOrEmpty(document, mode, table), trueTypeMetrics, currentFont)

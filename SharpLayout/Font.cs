@@ -1,4 +1,3 @@
-using System;
 using PdfSharp.Drawing;
 using SharpLayout.NativePdf;
 
@@ -11,7 +10,10 @@ namespace SharpLayout
             FamilyInfo = familyInfo;
             Size = size;
             Style = style;
-            Metrics = FontStorage.GetMetrics(this);
+            Metrics = familyInfo.Slot.GetMetrics(
+                familyInfo.Name,
+                isBold: style.HasFlag(XFontStyle.Bold),
+                isItalic: style.HasFlag(XFontStyle.Italic));
         }
 
         internal TrueTypeMetrics Metrics { get; }

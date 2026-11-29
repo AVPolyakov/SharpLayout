@@ -25,8 +25,7 @@ namespace SharpLayout.NativePdf
             if (_fonts.TryGetValue(key, out var value))
                 return value;
 
-            var trueTypeMetrics = FontStorage.GetMetrics(font);
-            var minimalPdfFont = new MinimalPdfFont(trueTypeMetrics) { Alias = $"F{_fonts.Count + 1}" };
+            var minimalPdfFont = new MinimalPdfFont(font.Metrics) { Alias = $"F{_fonts.Count + 1}" };
             _fonts.Add(key, minimalPdfFont);
             return minimalPdfFont;
         }
