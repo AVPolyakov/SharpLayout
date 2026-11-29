@@ -1322,7 +1322,7 @@ namespace SharpLayout
                     var text = $"r{row + 1}";
                     var lineSpace = font.GetHeight();
                     var rnHeight = lineSpace * font.Metrics.CellAscent / font.Metrics.LineSpacing;
-                    var rnX = x - xGraphics.MeasureStringWidth(text, font, ParagraphRenderer.MeasureTrailingSpacesStringFormat);
+                    var rnX = x - xGraphics.MeasureStringWidth(text, font);
                     drawer.DrawString(text, font, redBrush, rnX, y + rnHeight);
                     if (row == 0)
                     {
@@ -1330,7 +1330,7 @@ namespace SharpLayout
                         drawer.DrawString(lineText,
                             font,
                             purpleBrush,
-                            rnX - xGraphics.MeasureStringWidth($"{lineText} ", font, ParagraphRenderer.MeasureTrailingSpacesStringFormat),
+                            rnX - xGraphics.MeasureStringWidth($"{lineText} ", font),
                             y + rnHeight);
                     }
                 }
@@ -1353,7 +1353,7 @@ namespace SharpLayout
             drawer.DrawString(text,
                 font,
                 new XSolidBrush(XColor.FromArgb(128, 0, 0, 255)),
-                x + width - xGraphics.MeasureStringWidth(text, font, ParagraphRenderer.MeasureTrailingSpacesStringFormat),
+                x + width - xGraphics.MeasureStringWidth(text, font),
                 y + height);
         }
 

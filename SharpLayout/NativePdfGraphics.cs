@@ -114,7 +114,7 @@ public class NativePdfGraphics : IGraphics
     private static Color ToColor(XColor xColor)
         => new Color(xColor.R, xColor.G, xColor.B, (byte)Math.Round(xColor.A * 255));
     
-    public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
+    public double MeasureStringWidth(string text, Font font)
     {
         return font.Metrics.MeasureStringWidth(text, font.Size);
     }

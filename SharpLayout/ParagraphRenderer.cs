@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PdfSharp.Drawing;
-using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
@@ -119,7 +118,7 @@ namespace SharpLayout
                         return spaces.Any()
                             ? (innerWidth - lineParts.ContentWidth(softLineParts, graphics, mode, table) - TextIndent()) /
                               spaces.Sum(tuple => graphics.MeasureStringWidth(new string(tuple.Item2.Char, 1),
-                                  tuple.Item1.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat))
+                                  tuple.Item1.GetSoftLinePart(softLineParts).Span.Font(table)))
                             : new double?();
                     });
                     foreach (var part in lineParts)
@@ -147,7 +146,7 @@ namespace SharpLayout
                                 switch (drawTextPart)
                                 {
                                     case DrawTextPart.Space space:
-                                        var measureWidth = graphics.MeasureStringWidth(new string(space.Char, 1), font, MeasureTrailingSpacesStringFormat);
+                                        var measureWidth = graphics.MeasureStringWidth(new string(space.Char, 1), font);
                                         if (multiplier.Value.HasValue)
                                             if (paragraph.IsParagraphPart || lineIndex < lineCount.Value - 1)
                                                 if (alignment == HorizontalAlign.Justify)
@@ -161,7 +160,7 @@ namespace SharpLayout
                                         break;
                                     case DrawTextPart.Word word:
                                         drawer.DrawString(word.Text, font, span.CalculateBrush(document, table), x, y + baseLine + span.InlineVerticalAlignOffset(table, drawCache));
-                                        stringWidth = graphics.MeasureStringWidth(word.Text, font, MeasureTrailingSpacesStringFormat);
+                                        stringWidth = graphics.MeasureStringWidth(word.Text, font);
                                         break;
                                     default:
                                         throw new ArgumentOutOfRangeException();
@@ -171,7 +170,7 @@ namespace SharpLayout
                             }
                         else
                         {
-                            var measureStringWidth = graphics.MeasureStringWidth(text, font, MeasureTrailingSpacesStringFormat);
+                            var measureStringWidth = graphics.MeasureStringWidth(text, font);
                             drawer.DrawString(text, font, span.CalculateBrush(document, table), x, y + baseLine + span.InlineVerticalAlignOffset(table, drawCache));
                             x += measureStringWidth;
                             rectangleWidth += measureStringWidth;
@@ -307,7 +306,7 @@ namespace SharpLayout
         private static double ContentWidth(this List<LinePart> lineParts, List<ISoftLinePart> softLineParts, IGraphics graphics, TextMode mode, Table table)
         { 
             return lineParts.Sum(part => graphics.MeasureStringWidth(part.Text(softLineParts, mode),
-                part.GetSoftLinePart(softLineParts).Span.Font(table), MeasureTrailingSpacesStringFormat));
+                part.GetSoftLinePart(softLineParts).Span.Font(table)));
         }
 
         public static double GetLineCount(IGraphics graphics, Paragraph paragraph, double width, TextMode mode, Document document, Table table, DrawCache drawCache)
@@ -489,14 +488,6 @@ namespace SharpLayout
             var charInfo = chars[index];
             return softLineParts[charInfo.PartIndex].Text(mode)[charInfo.CharIndex];
         }
-
-        static ParagraphRenderer()
-        {
-            var xStringFormat = XStringFormats.Default;
-            MeasureTrailingSpacesStringFormat =  xStringFormat;
-        }
-
-        public static XStringFormat MeasureTrailingSpacesStringFormat;
 
         public static void Add<TKey, TValue>(this Dictionary<TKey, List<TValue>> it, TKey key, TValue value)
         {

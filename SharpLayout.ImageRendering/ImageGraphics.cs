@@ -200,7 +200,7 @@ namespace SharpLayout.ImageRendering
             graphics.DrawLines(GetPen(pen), points.Select(_ => new PointF((float)_.X, (float)_.Y)).ToArray());
         }
 
-        public double MeasureStringWidth(string text, Font font, XStringFormat stringFormat)
+        public double MeasureStringWidth(string text, Font font)
         {
             return font.Metrics.MeasureStringWidth(text, font.Size);
         }
