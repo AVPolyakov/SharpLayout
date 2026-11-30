@@ -1,12 +1,11 @@
 using System.Runtime.CompilerServices;
-using PdfSharp.Drawing;
 using SharpLayout;
 
 namespace Examples
 {
     public static class BandHelper
     {
-        public static double Px(double value) => XUnit.FromInch(value / 300d);
+        public static double Px(double value) => value / 300d * 72d;
 
         public static Section Band(this Section section, double x, double y, int columnCount, int rowCount, Indexer indexer,
             [CallerLineNumber] int line = 0, [CallerFilePath] string filePath = "")

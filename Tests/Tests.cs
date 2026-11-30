@@ -6,7 +6,6 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Examples;
-using PdfSharp.Drawing;
 using QRCoder;
 using Resources;
 using SharpLayout;
@@ -1276,10 +1275,10 @@ Other header", Styles.TimesNewRoman10));
         {
             var document = new Document();
             var section = document.Add(new Section(new PageSettings {
-                LeftMargin = XUnit.FromCentimeter(3),
-                RightMargin = XUnit.FromCentimeter(1.5),
-                TopMargin = XUnit.FromCentimeter(0),
-                BottomMargin = XUnit.FromCentimeter(0),
+                LeftMargin = Cm(3),
+                RightMargin = Cm(1.5),
+                TopMargin = Cm(0),
+                BottomMargin = Cm(0),
             }));
             Table1(section);
             Table1(section);
@@ -1300,8 +1299,8 @@ Other header", Styles.TimesNewRoman10));
         {
             //var pageSettings = new PageSettings {
             //    PageHeight = Px(650),
-            //    LeftMargin = XUnit.FromCentimeter(3),
-            //    RightMargin = XUnit.FromCentimeter(1.5),
+            //    LeftMargin = Cm(3),
+            //    RightMargin = Cm(1.5),
             //};
             //var tables = new [] {
             //    Table1(pageSettings),
@@ -1316,8 +1315,8 @@ Other header", Styles.TimesNewRoman10));
         {
             var document = new Document();
             var section = document.Add(new Section(new PageSettings {
-                LeftMargin = XUnit.FromCentimeter(3),
-                RightMargin = XUnit.FromCentimeter(1.5)
+                LeftMargin = Cm(3),
+                RightMargin = Cm(1.5)
             }));
             Table5(section);
             Table6(section);

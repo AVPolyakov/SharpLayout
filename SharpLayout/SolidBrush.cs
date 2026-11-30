@@ -1,5 +1,3 @@
-using PdfSharp.Drawing;
-
 namespace SharpLayout
 {
     public class SolidBrush : Brush

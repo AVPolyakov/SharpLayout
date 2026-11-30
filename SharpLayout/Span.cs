@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using PdfSharp.Drawing;
 using SharpLayout.NativePdf;
 using static SharpLayout.InlineVerticalAlign;
 

@@ -3,10 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Examples;
-using PdfSharp.Drawing;
 using SharpLayout;
-using SharpLayout.ImageRendering;
-using static Resources.FontFamilies;
 
 namespace Starter
 {

@@ -45,7 +45,20 @@ namespace SharpLayout.NativePdf
 
     internal static class PdfImageParser
     {
-        public static MinimalPdfImage Parse(byte[] bytes, Func<byte[], byte[]> zlibCompressor)
+        
+        public static double GetPointWidth(Stream stream)
+        {
+            var bytes = FontSlot.ReadAllBytes(stream);
+            return Parse(bytes, null, headerOnly: true).PointWidth;
+        }
+
+        public static double GetPointHeight(Stream stream)
+        {
+            var bytes = FontSlot.ReadAllBytes(stream);
+            return Parse(bytes, null, headerOnly: true).PointHeight;
+        }
+        
+        public static MinimalPdfImage Parse(byte[] bytes, Func<byte[], byte[]> zlibCompressor, bool headerOnly = false)
         {
             if (bytes == null || bytes.Length < 8)
                 throw new InvalidDataException("Image data is empty or corrupted.");
@@ -56,7 +69,7 @@ namespace SharpLayout.NativePdf
 
             // PNG magic: 89 50 4E 47 0D 0A 1A 0A
             if (bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
-                return ParsePng(bytes, zlibCompressor);
+                return ParsePng(bytes, zlibCompressor, headerOnly);
 
             throw new NotSupportedException("Only JPEG and PNG image formats are supported.");
         }
@@ -148,7 +161,7 @@ namespace SharpLayout.NativePdf
             throw new InvalidDataException("Unable to read JPEG header (SOF marker not found).");
         }
 
-        private static MinimalPdfImage ParsePng(byte[] bytes, Func<byte[], byte[]> zlibCompressor)
+        private static MinimalPdfImage ParsePng(byte[] bytes, Func<byte[], byte[]> zlibCompressor, bool headerOnly = false)
         {
             int pos = 8;
             int width = 0, height = 0;
@@ -156,7 +169,7 @@ namespace SharpLayout.NativePdf
             double dpiX = 96.0, dpiY = 96.0;
             byte[] palette = null;
             byte[] transparency = null;
-            using var idatStream = new MemoryStream();
+            using var idatStream = headerOnly ? null : new MemoryStream();
 
             while (pos + 12 <= bytes.Length)
             {
@@ -185,6 +198,10 @@ namespace SharpLayout.NativePdf
                         dpiY = ppuY * 0.0254;
                     }
                 }
+                else if (type == "IDAT" && headerOnly)
+                {
+                    break;
+                }                
                 else if (type == "PLTE")
                 {
                     palette = new byte[length];
@@ -211,6 +228,9 @@ namespace SharpLayout.NativePdf
                 throw new InvalidDataException("Invalid PNG IHDR chunk.");
             if (interlace != 0)
                 throw new NotSupportedException("Interlaced (Adam7) PNG images are not supported.");
+            if (headerOnly)
+                return new MinimalPdfImage(width, height, dpiX, dpiY, isJpeg: false, bitsPerComponent: 8, colorSpace: "/DeviceRGB", compressedData: null);
+            
 
             byte[] compressedIdat = idatStream.ToArray();
             byte[] rawScanlines;

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using PdfSharp.Drawing;
+using SharpLayout.NativePdf;
 using static System.Linq.Enumerable;
 using static System.Math;
 
@@ -931,8 +931,7 @@ namespace SharpLayout
                 var content = image.Content();
                 if (content.HasValue)
                     using (var stream = content.Value())
-                    using (var xImage = XImage.FromStream(stream))
-                        height = xImage.PointHeight;
+                        height = PdfImageParser.GetPointHeight(stream);
                 else
                     height = 0;
             }

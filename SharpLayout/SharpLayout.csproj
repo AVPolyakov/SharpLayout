@@ -19,8 +19,4 @@
     <EmbeddedResource Include="Fonts\Roboto-Regular.ttf.gz" />
   </ItemGroup>
   
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\PDFsharp2\src\PdfSharp-net\PdfSharp-net.csproj" />
-  </ItemGroup>
-  
 </Project>

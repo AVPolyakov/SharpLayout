@@ -1,8 +1,10 @@
 ﻿using System;
 using System.IO;
+/*
 using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
+*/
 using SharpLayout;
 using SharpLayout.NativePdf;
 using static Resources.FontFamilies;
@@ -46,6 +48,7 @@ namespace MeasureComparisonTest
             var nativeSize = metrics.MeasureStringWidth(sample, fontSize);
 
             // 2. Замер через ваш текущий форк PDFsharp
+            /*
             GlobalFontSettings.FontResolver = new SingleFontResolver(ttfBytes);
             var pdfDoc = new PdfDocument();
             var page = pdfDoc.AddPage();
@@ -63,10 +66,12 @@ namespace MeasureComparisonTest
                 Console.WriteLine(new string('-', 55));
                 Console.WriteLine($"Разница:         dWidth = {Math.Abs(pdfSharpSize.Width - nativeSize):F6}");
             }
+            */
         }
     }
 
     // Простой FontResolver для загрузки Roboto-Regular.ttf из памяти в PDFsharp
+    /*
     internal class SingleFontResolver : IFontResolver
     {
         private readonly byte[] _fontData;
@@ -81,4 +86,5 @@ namespace MeasureComparisonTest
             return new FontResolverInfo("Roboto#Regular");
         }
     }
+    */
 }

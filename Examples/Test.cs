@@ -1,5 +1,4 @@
 using SharpLayout;
-using static Examples.Styles;
 using static SharpLayout.Util;
 
 namespace Examples

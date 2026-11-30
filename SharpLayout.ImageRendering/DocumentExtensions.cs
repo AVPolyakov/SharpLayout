@@ -6,7 +6,6 @@ using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
-using PdfSharp.Drawing;
 
 namespace SharpLayout.ImageRendering
 {
@@ -106,10 +105,10 @@ namespace SharpLayout.ImageRendering
         }
         
         private static int VerticalPixelCount(PageSettings pageSettings, double resolution) 
-            => (int) (new XUnit(pageSettings.PageHeight).Inch * resolution);
+            => (int) (pageSettings.PageHeight / 72d * resolution);
 
         private static int HorizontalPixelCount(PageSettings pageSettings, double resolution) 
-            => (int) (new XUnit(pageSettings.PageWidth).Inch * resolution);
+            => (int) (pageSettings.PageWidth / 72d * resolution);
 
         public static byte[] ToBytes(Bitmap bitmap, ImageFormat imageFormat)
         {

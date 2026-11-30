@@ -1,11 +1,11 @@
 using System;
-using PdfSharp.Drawing;
+using SharpLayout.NativePdf;
 
 namespace SharpLayout
 {
     internal static class ImageRenderer
     {
-        public static void Draw(Image image, XUnit x0, XUnit y0, Drawer drawer, HorizontalAlign alignment, double width)
+        public static void Draw(Image image, double x0, double y0, Drawer drawer, HorizontalAlign alignment, double width)
         {
             var y = y0 + image.TopMargin().ToOption().ValueOr(0);
             var x = x0 + image.LeftMargin().ToOption().ValueOr(0);
@@ -39,8 +39,7 @@ namespace SharpLayout
                 if (content.HasValue)
                 {
                     using (var stream = content.Value())
-                    using (var xImage = XImage.FromStream(stream))
-                        return xImage.PointWidth;
+	                    return PdfImageParser.GetPointWidth(stream);
                 }
                 else
 			        return 0;

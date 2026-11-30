@@ -11,8 +11,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Emit;
 using Newtonsoft.Json;
-using PdfSharp.Drawing;
-using PdfSharp.Pdf;
 using SharpLayout.ImageRendering;
 using SharpLayout.WatcherCore.Ref;
 
@@ -191,7 +189,6 @@ namespace SharpLayout.WatcherCore
                 .Select(file => GetReference($"{typeof(Refs).Namespace}.{file}"))
 	            .Concat(new[]
 	            {
-		            AssemblyMetadata.CreateFromFile(typeof(PdfDocument).Assembly.Location).GetReference(),
 		            AssemblyMetadata.CreateFromFile(typeof(Document).Assembly.Location).GetReference(),
 		            AssemblyMetadata.CreateFromFile(typeof(WatcherSettings).Assembly.Location).GetReference()
 	            })

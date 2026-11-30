@@ -1,5 +1,5 @@
 using System;
-using PdfSharp.Drawing;
+using static SharpLayout.Util;
 
 namespace SharpLayout
 {
@@ -12,9 +12,9 @@ namespace SharpLayout
                 switch (Orientation)
                 {
                     case PageOrientation.Portrait:
-                        return XUnit.FromMillimeter(210);
+                        return Mm(210);
                     case PageOrientation.Landscape:
-                        return XUnit.FromMillimeter(297);
+                        return Mm(297);
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
@@ -28,22 +28,22 @@ namespace SharpLayout
                 switch (Orientation)
                 {
                     case PageOrientation.Portrait:
-                        return XUnit.FromMillimeter(297);
+                        return Mm(297);
                     case PageOrientation.Landscape:
-                        return XUnit.FromMillimeter(210);
+                        return Mm(210);
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
             }
         }
 
-        public double LeftMargin { get; set; } = XUnit.FromCentimeter(1);
+        public double LeftMargin { get; set; } = Cm(1);
         
-        public double RightMargin { get; set; } = XUnit.FromCentimeter(1);
+        public double RightMargin { get; set; } = Cm(1);
         
-        public double TopMargin { get; set; } = XUnit.FromCentimeter(1);
+        public double TopMargin { get; set; } = Cm(1);
         
-        public double BottomMargin { get; set; } = XUnit.FromCentimeter(1);
+        public double BottomMargin { get; set; } = Cm(1);
 
         public PageOrientation Orientation { get; set; } = PageOrientation.Portrait;
 

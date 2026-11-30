@@ -3,8 +3,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using PdfSharp.Drawing;
-using PdfSharp.Fonts;
 using Resources;
 using SharpLayout;
 using SharpLayout.ImageRendering;

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using PdfSharp.Drawing;
 
 namespace SharpLayout
 {
@@ -75,7 +74,7 @@ namespace SharpLayout
 
     internal static class ParagraphRenderer
     {
-	    public static void Draw(IGraphics graphics, Paragraph paragraph, XUnit x0, XUnit y0, double width, HorizontalAlign alignment, Drawer drawer,
+	    public static void Draw(IGraphics graphics, Paragraph paragraph, double x0, double y0, double width, HorizontalAlign alignment, Drawer drawer,
 		    GraphicsType graphicsType, TextMode mode, Document document, Table table,
 	        DrawCache drawCache)
         {

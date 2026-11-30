@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using PdfSharp.Drawing;
 
 namespace SharpLayout
 {
